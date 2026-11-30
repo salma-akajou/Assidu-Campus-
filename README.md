@@ -309,7 +309,7 @@ Chaque phase produira un ou plusieurs livrables, rangés dans le dossier corresp
 | Phase | Livrable | Dossier | Statut |
 |---|---|---|---|
 | 1. Analyse des besoins | Tableau des besoins priorisés selon la méthode MoSCoW | `Analyse/` | Fait |
-| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | À faire |
+| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | Fait |
 | 3. Maquettage | Maquettes statiques HTML/CSS/Bootstrap des pages principales | `Conception/maquettes/` | À faire |
 | 4. Création de la base de données | Scripts SQL de création des tables et d’insertion des données de test | `app/base_de_donnees/` | À faire |
 | 5. Développement | Code PHP MVC, accès aux données avec PDO et interfaces de l’application | `app/` | À faire |
