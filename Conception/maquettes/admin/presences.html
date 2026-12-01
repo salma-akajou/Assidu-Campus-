@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Suivi des présences — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a
+        href="presences.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-01">
+            Mardi 1 décembre 2026
+          </time>
+        </p>
+
+        <h1 class="presences-page-titre">Suivi des présences</h1>
+
+        <p class="admin-bienvenue">
+          Consultez les appels et accédez au détail des présences.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- LISTE DES APPELS -->
+    <section
+      class="admin-panel presences-panel"
+      aria-labelledby="appels-titre"
+    >
+
+      <div class="presences-heading">
+        <h2 id="appels-titre">Liste des appels</h2>
+        <span class="presences-compteur">4 appels</span>
+      </div>
+
+      <!-- FILTRES VISUELS -->
+      <div class="presences-filtres">
+
+        <div class="row g-4">
+
+          <div class="col-12 col-md-4">
+            <div class="presences-filtre">
+
+              <label for="formation">Formation</label>
+
+              <select id="formation" name="formation" class="form-select">
+                <option value="" selected>Toutes les formations</option>
+                <option value="1">DVW</option>
+                <option value="2">SC</option>
+                <option value="3">AD</option>
+                <option value="4">CIP</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="presences-filtre">
+
+              <label for="groupe">Groupe</label>
+
+              <select id="groupe" name="groupe" class="form-select">
+                <option value="" selected>Tous les groupes</option>
+                <option value="1">DVW — Groupe 1</option>
+                <option value="2">DVW — Groupe 2</option>
+                <option value="3">SC — Groupe 1</option>
+                <option value="4">SC — Groupe 2</option>
+                <option value="5">AD — Groupe 1</option>
+                <option value="6">AD — Groupe 2</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="presences-filtre">
+
+              <label for="demi-journee">Demi-journée</label>
+
+              <select
+                id="demi-journee"
+                name="demi_journee"
+                class="form-select"
+              >
+                <option value="" selected>Toutes</option>
+                <option value="matin">Matin</option>
+                <option value="apres_midi">Après-midi</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="presences-filtre">
+
+              <label for="date-debut">Du</label>
+
+              <input
+                type="date"
+                id="date-debut"
+                name="date_debut"
+                class="form-control"
+                value="2026-11-30"
+              >
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="presences-filtre">
+
+              <label for="date-fin">Au</label>
+
+              <input
+                type="date"
+                id="date-fin"
+                name="date_fin"
+                class="form-control"
+                value="2026-12-01"
+              >
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TABLEAU DES APPELS -->
+      <div class="table-responsive presences-table-wrap">
+
+        <table class="table admin-table presences-table">
+
+          <caption class="visually-hidden">
+            Appels enregistrés avec les nombres de présents,
+            d’absents et de stagiaires en retard.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Demi-journée</th>
+              <th scope="col">Groupe</th>
+              <th scope="col">Formateur</th>
+              <th scope="col" class="presences-col-nombre">Présents</th>
+              <th scope="col" class="presences-col-nombre">Absents</th>
+              <th scope="col" class="presences-col-nombre">Retards</th>
+              <th scope="col" class="presences-col-action">
+                <span class="visually-hidden">Consulter</span>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>
+                <time datetime="2026-12-01">01/12/2026</time>
+              </td>
+
+              <td>Matin</td>
+              <td>DVW — Groupe 1</td>
+              <td>Karim Ali</td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-present">11</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-absent">2</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-retard">1</span>
+              </td>
+
+              <td class="presences-col-action">
+                <a
+                  href="detail-appel.html?id=1"
+                  class="admin-action"
+                  aria-label="Consulter l’appel du 1 décembre, matin, DVW Groupe 1"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <time datetime="2026-12-01">01/12/2026</time>
+              </td>
+
+              <td>Matin</td>
+              <td>SC — Groupe 1</td>
+              <td>Sarah Martin</td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-present">12</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-absent">1</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-retard">1</span>
+              </td>
+
+              <td class="presences-col-action">
+                <a
+                  href="detail-appel.html?id=2"
+                  class="admin-action"
+                  aria-label="Consulter l’appel du 1 décembre, matin, SC Groupe 1"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <time datetime="2026-11-30">30/11/2026</time>
+              </td>
+
+              <td>Après-midi</td>
+              <td>DVW — Groupe 2</td>
+              <td>Karim Ali</td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-present">13</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-absent">1</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-retard">0</span>
+              </td>
+
+              <td class="presences-col-action">
+                <a
+                  href="detail-appel.html?id=3"
+                  class="admin-action"
+                  aria-label="Consulter l’appel du 30 novembre, après-midi, DVW Groupe 2"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <time datetime="2026-11-30">30/11/2026</time>
+              </td>
+
+              <td>Matin</td>
+              <td>AD — Groupe 1</td>
+              <td>Nadia Omar</td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-present">12</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-absent">2</span>
+              </td>
+
+              <td class="presences-col-nombre">
+                <span class="presence-nombre presence-nombre-retard">0</span>
+              </td>
+
+              <td class="presences-col-action">
+                <a
+                  href="detail-appel.html?id=4"
+                  class="admin-action"
+                  aria-label="Consulter l’appel du 30 novembre, matin, AD Groupe 1"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="presences-total">4 appels affichés.</p>
+
+    </section>
+
+    <p class="presences-information">
+      Seuls les appels enregistrés sont affichés.
+    </p>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
