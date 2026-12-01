@@ -2246,3 +2246,41 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   FORMULAIRE D'AJOUT GROUPE
+========================= */
+
+.admin-page .admin-form .form-select {
+  min-height: 48px;
+  padding: 12px 42px 12px 16px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.admin-page .admin-form .form-select:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+.admin-page .admin-form input[type="date"] {
+  min-width: 0;
+  color-scheme: light;
+}
+
+.admin-page .admin-form input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .admin-page .admin-form .form-select {
+    font-size: 14px;
+  }
+}
