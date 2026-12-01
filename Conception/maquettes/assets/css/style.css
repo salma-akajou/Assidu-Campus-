@@ -1,0 +1,531 @@
+/* =========================
+   VARIABLES ET BASE
+========================= */
+
+:root {
+  --bleu-nuit: #0c214b;
+  --bleu-bouton: #102e59;
+  --bleu-clair: #dceafa;
+  --corail: #ff634d;
+  --fond-page: #faf7f3;
+  --blanc: #ffffff;
+  --texte-secondaire: #536078;
+  --bordure-champ: #aebbd0;
+
+  --ombre-carte:
+    0 18px 45px rgba(25, 42, 70, 0.08),
+    0 5px 12px rgba(25, 42, 70, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--bleu-nuit);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================
+   PAGE DE CONNEXION
+========================= */
+
+.connexion-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--fond-page);
+}
+
+.connexion-container {
+  width: min(1280px, calc(100% - 80px));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px 0 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.connexion-header {
+  margin-bottom: 32px;
+  padding-left: 12px;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+}
+
+.marque-logo {
+  width: 76px;
+  height: 64px;
+  flex-shrink: 0;
+  color: var(--bleu-nuit);
+}
+
+.marque-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.marque-nom {
+  font-size: clamp(26px, 2.6vw, 39px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+}
+
+.marque-description {
+  font-size: clamp(12px, 1.4vw, 18px);
+  line-height: 1.5;
+}
+
+/* =========================
+   CARTE PRINCIPALE
+========================= */
+
+.connexion-card {
+  display: grid;
+  grid-template-columns: 1fr 1.03fr;
+
+  overflow: hidden;
+  background: var(--blanc);
+  border-radius: 28px;
+  box-shadow: var(--ombre-carte);
+}
+
+/* =========================
+   PARTIE GAUCHE
+========================= */
+
+.connexion-presentation {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px 32px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #e0edf9 0%,
+    #cee1f6 100%
+  );
+}
+
+.presentation-contenu {
+  padding: 0 12px;
+}
+
+.texte-accent {
+  margin: 0 0 20px;
+  color: var(--corail);
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.connexion-presentation h2 {
+  margin: 0 0 20px;
+
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.presentation-description {
+  max-width: 470px;
+  margin: 0;
+
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.6;
+}
+
+.presentation-photo {
+  width: 100%;
+  height: clamp(210px, 21vw, 290px);
+  margin-top: auto;
+
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+}
+
+/* =========================
+   PARTIE FORMULAIRE
+========================= */
+
+.connexion-formulaire {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px;
+}
+
+.formulaire-introduction {
+  margin-bottom: 32px;
+}
+
+.formulaire-introduction .texte-accent {
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.connexion-formulaire h1 {
+  margin: 0 0 14px;
+
+  font-size: clamp(27px, 2.6vw, 37px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.formulaire-description {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.champ {
+  margin-bottom: 24px;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 11px;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.champ input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 12px 17px;
+
+  color: var(--bleu-nuit);
+  background: var(--blanc);
+  border: 1px solid var(--bordure-champ);
+  border-radius: 10px;
+
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.champ input::placeholder {
+  color: #7a879d;
+  opacity: 1;
+}
+
+.champ input:focus {
+  border-color: var(--bleu-bouton);
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.1);
+}
+
+.champ-mot-de-passe {
+  position: relative;
+}
+
+.champ-mot-de-passe input {
+  padding-right: 52px;
+}
+
+.icone-oeil {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+
+  width: 23px;
+  height: 23px;
+  color: #6b7890;
+
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* =========================
+   BOUTON
+========================= */
+
+.bouton-connexion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 54px;
+  margin-top: 32px;
+  padding: 14px 20px;
+
+  color: var(--blanc);
+  background: var(--bleu-bouton);
+  border: none;
+  border-radius: 11px;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bouton-connexion:hover {
+  background: #1a4073;
+}
+
+.bouton-connexion:focus-visible,
+.marque:focus-visible {
+  outline: 3px solid var(--corail);
+  outline-offset: 5px;
+}
+
+.bouton-connexion svg {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+/* =========================
+   INFORMATIONS ET ERREURS
+========================= */
+
+.information-compte {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 30px;
+  color: var(--texte-secondaire);
+}
+
+.information-compte svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.information-compte p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.message-erreur {
+  margin: 0 0 22px;
+  padding: 12px 16px;
+
+  color: #9b2d23;
+  background: #fff0ed;
+  border: 1px solid #f2c6bd;
+  border-radius: 9px;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================
+   PIED DE PAGE
+========================= */
+
+.connexion-footer {
+  padding-top: 28px;
+  text-align: center;
+}
+
+.connexion-footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================
+   ÉCRANS MOYENS
+========================= */
+
+@media (max-width: 1100px) {
+  .connexion-container {
+    width: calc(100% - 48px);
+  }
+
+  .connexion-presentation {
+    padding: 34px 24px 24px;
+  }
+
+  .presentation-contenu {
+    padding: 0;
+  }
+
+  .connexion-formulaire {
+    padding: 34px 28px;
+  }
+
+  .texte-accent {
+    font-size: 13px;
+  }
+
+  .formulaire-introduction .texte-accent {
+    font-size: 12px;
+  }
+
+  .formulaire-description {
+    font-size: 16px;
+  }
+}
+
+/* =========================
+   TABLETTES ET MOBILES
+========================= */
+
+@media (max-width: 767px) {
+  .connexion-container {
+    width: min(560px, calc(100% - 32px));
+    padding: 24px 0 20px;
+  }
+
+  .connexion-header {
+    margin-bottom: 24px;
+    padding-left: 0;
+  }
+
+  .marque {
+    gap: 12px;
+  }
+
+  .marque-logo {
+    width: 56px;
+    height: 48px;
+  }
+
+  .marque-nom {
+    font-size: 27px;
+    letter-spacing: -1px;
+  }
+
+  .marque-description {
+    font-size: 12px;
+  }
+
+  .connexion-card {
+    grid-template-columns: 1fr;
+    border-radius: 22px;
+  }
+
+  .connexion-presentation {
+    gap: 20px;
+    padding: 26px;
+  }
+
+  .connexion-presentation .texte-accent {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .connexion-presentation h2 {
+    margin-bottom: 12px;
+    font-size: 32px;
+  }
+
+  .presentation-description {
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .presentation-photo {
+    height: 210px;
+    border-radius: 14px;
+  }
+
+  .connexion-formulaire {
+    padding: 30px 26px;
+  }
+
+  .formulaire-introduction {
+    margin-bottom: 26px;
+  }
+
+  .formulaire-introduction .texte-accent {
+    margin-bottom: 14px;
+  }
+
+  .connexion-formulaire h1 {
+    font-size: 28px;
+  }
+
+  .champ {
+    margin-bottom: 20px;
+  }
+
+  .champ label {
+    font-size: 15px;
+  }
+
+  .bouton-connexion {
+    margin-top: 26px;
+    font-size: 16px;
+  }
+
+  .information-compte {
+    margin-top: 24px;
+  }
+
+  .connexion-footer {
+    padding: 22px 10px 0;
+  }
+
+  .connexion-footer p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .marque-nom {
+    font-size: 23px;
+  }
+
+  .marque-description {
+    font-size: 10px;
+  }
+
+  .connexion-presentation,
+  .connexion-formulaire {
+    padding: 24px 20px;
+  }
+}
