@@ -3196,3 +3196,340 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   DÉTAIL DE L'APPEL
+========================= */
+
+/* Informations générales */
+
+.appel-informations-panel {
+  margin-top: 0;
+  padding: 22px 24px;
+}
+
+.appel-section-titre {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+
+.appel-informations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  margin: 22px 0 0;
+}
+
+.appel-informations > div {
+  min-width: 0;
+  padding: 0 24px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.appel-informations > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.appel-informations > div:last-child {
+  padding-right: 0;
+}
+
+.appel-informations dt {
+  margin-bottom: 5px;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.appel-informations dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* En-tête des présences */
+
+.appel-presences-panel {
+  padding: 22px;
+}
+
+.appel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-bottom: 22px;
+}
+
+.appel-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.appel-effectif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 12px;
+
+  color: var(--admin-navy);
+  background: var(--admin-bleu-clair);
+  border-radius: 18px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Résumé */
+
+.appel-resume {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.appel-resume-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  color: var(--admin-navy);
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.appel-resume-present {
+  background: #eaf6e8;
+}
+
+.appel-resume-absent {
+  background: #ffedeb;
+}
+
+.appel-resume-retard {
+  background: #fff6e5;
+}
+
+.appel-point {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+.appel-resume-present .appel-point {
+  background: #3c9e36;
+}
+
+.appel-resume-absent .appel-point {
+  background: var(--admin-corail);
+}
+
+.appel-resume-retard .appel-point {
+  background: #efa313;
+}
+
+/* Tableau */
+
+.appel-table-wrap {
+  border: 1px solid var(--admin-bordure);
+  border-radius: 11px;
+}
+
+.appel-table {
+  min-width: 780px;
+  font-size: 14px;
+}
+
+.appel-table thead th {
+  padding: 13px 16px;
+}
+
+.appel-table tbody th,
+.appel-table tbody td {
+  height: 58px;
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.appel-table tbody th {
+  width: 23%;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.appel-table td:nth-child(2) {
+  width: 18%;
+}
+
+.appel-table td:nth-child(3) {
+  width: 13%;
+}
+
+.appel-table .appel-remarque {
+  min-width: 170px;
+  max-width: 260px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.appel-table tbody tr:last-child th,
+.appel-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badges */
+
+.appel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 12px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.appel-badge-present {
+  color: #286322;
+  background: #deefd5;
+}
+
+.appel-badge-absent {
+  color: #b93725;
+  background: #ffdad4;
+}
+
+.appel-badge-retard {
+  color: #965600;
+  background: #ffedc6;
+}
+
+/* Justificatifs */
+
+.appel-sans-depot {
+  color: var(--admin-secondaire);
+  font-size: 13px;
+}
+
+.appel-justificatif {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appel-justificatif .admin-action {
+  flex-shrink: 0;
+}
+
+/* Dernière modification */
+
+.appel-modification {
+  margin: 20px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .appel-informations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+
+  .appel-informations > div:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .appel-section-titre {
+    font-size: 22px;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .appel-informations-panel,
+  .appel-presences-panel {
+    padding: 18px;
+  }
+
+  .appel-section-titre {
+    font-size: 20px;
+  }
+
+  .appel-informations {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-top: 20px;
+  }
+
+  .appel-informations > div {
+    padding: 0;
+    border-left: none;
+  }
+
+  .appel-informations dd {
+    font-size: 15px;
+  }
+
+  .appel-toolbar {
+    align-items: stretch;
+  }
+
+  .appel-heading {
+    gap: 10px;
+  }
+
+  .appel-toolbar > .admin-bouton-principal {
+    width: 100%;
+  }
+
+  .appel-resume {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .appel-resume-item {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .appel-table {
+    font-size: 13px;
+  }
+}

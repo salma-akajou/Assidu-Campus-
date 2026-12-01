@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Détail de l’appel — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link active">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <h1>Détail de l’appel</h1>
+
+        <p class="admin-bienvenue">
+          Consultez les présences des stagiaires pour cette demi-journée.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <a href="presences.html" class="admin-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour au suivi des présences</span>
+    </a>
+
+    <!-- INFORMATIONS DE L’APPEL -->
+    <section
+      class="admin-panel appel-informations-panel"
+      aria-labelledby="appel-informations-titre"
+    >
+
+      <h2 id="appel-informations-titre" class="appel-section-titre">
+        Informations de l’appel
+      </h2>
+
+      <dl class="appel-informations">
+
+        <div>
+          <dt>Groupe</dt>
+          <dd>DVW — Groupe 1</dd>
+        </div>
+
+        <div>
+          <dt>Date</dt>
+          <dd>
+            <time datetime="2026-12-01">01/12/2026</time>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Demi-journée</dt>
+          <dd>Matin</dd>
+        </div>
+
+        <div>
+          <dt>Formateur</dt>
+          <dd>Karim Ali</dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- PRÉSENCES DES STAGIAIRES -->
+    <section
+      class="admin-panel appel-presences-panel"
+      aria-labelledby="appel-stagiaires-titre"
+    >
+
+      <div class="appel-toolbar">
+
+        <div class="appel-heading">
+          <h2 id="appel-stagiaires-titre" class="appel-section-titre">
+            Présences des stagiaires
+          </h2>
+
+          <span class="appel-effectif">6 stagiaires</span>
+        </div>
+
+        <a
+          href="corriger-appel.html?id=1"
+          class="admin-bouton-principal"
+        >
+          <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+          <span>Corriger l’appel</span>
+        </a>
+
+      </div>
+
+      <!-- RÉSUMÉ -->
+      <div class="appel-resume" aria-label="Résumé des présences">
+
+        <div class="appel-resume-item appel-resume-present">
+          <span class="appel-point" aria-hidden="true"></span>
+          <span>Présents : <strong>3</strong></span>
+        </div>
+
+        <div class="appel-resume-item appel-resume-absent">
+          <span class="appel-point" aria-hidden="true"></span>
+          <span>Absents : <strong>2</strong></span>
+        </div>
+
+        <div class="appel-resume-item appel-resume-retard">
+          <span class="appel-point" aria-hidden="true"></span>
+          <span>En retard : <strong>1</strong></span>
+        </div>
+
+      </div>
+
+      <!-- TABLEAU -->
+      <div class="table-responsive appel-table-wrap">
+
+        <table class="table admin-table appel-table">
+
+          <caption class="visually-hidden">
+            Présences de DVW Groupe 1 pour le matin du 1 décembre 2026.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Stagiaire</th>
+              <th scope="col">Situation</th>
+              <th scope="col">Retard</th>
+              <th scope="col">Remarque</th>
+              <th scope="col">Justificatif</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <th scope="row">Lina Morel</th>
+
+              <td>
+                <span class="appel-badge appel-badge-present">
+                  Présent
+                </span>
+              </td>
+
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Adam Said</th>
+
+              <td>
+                <span class="appel-badge appel-badge-absent">
+                  Absent
+                </span>
+              </td>
+
+              <td>—</td>
+              <td>—</td>
+
+              <td>
+                <span class="appel-sans-depot">Aucun dépôt</span>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Inès Ahmed</th>
+
+              <td>
+                <span class="appel-badge appel-badge-retard">
+                  En retard
+                </span>
+              </td>
+
+              <td>15 min</td>
+
+              <td class="appel-remarque">
+                Transport retardé
+              </td>
+
+              <td>—</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Youssef Benali</th>
+
+              <td>
+                <span class="appel-badge appel-badge-present">
+                  Présent
+                </span>
+              </td>
+
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Emma Martin</th>
+
+              <td>
+                <span class="appel-badge appel-badge-absent">
+                  Absent
+                </span>
+              </td>
+
+              <td>—</td>
+              <td>—</td>
+
+              <td>
+                <div class="appel-justificatif">
+
+                  <span class="appel-badge appel-badge-retard">
+                    En attente
+                  </span>
+
+                  <a
+                    href="detail-justificatif.html?id=1"
+                    class="admin-action"
+                    aria-label="Consulter le justificatif de Emma Martin"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Sami Ali</th>
+
+              <td>
+                <span class="appel-badge appel-badge-present">
+                  Présent
+                </span>
+              </td>
+
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="appel-modification">
+        Dernière modification : aucune.
+      </p>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
