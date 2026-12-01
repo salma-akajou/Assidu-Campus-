@@ -2284,3 +2284,319 @@ img {
     font-size: 14px;
   }
 }
+
+/* =========================
+   DÉTAIL DU GROUPE
+========================= */
+
+.detail-groupe-card {
+  margin-bottom: 22px;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid var(--admin-bordure);
+  border-radius: 13px;
+}
+
+/* En-têtes des sections */
+
+.detail-groupe-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding: 16px 24px;
+  background: var(--admin-bleu-clair);
+}
+
+.detail-groupe-titre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.detail-groupe-titre > i {
+  color: var(--admin-navy);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.detail-groupe-titre h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.detail-groupe-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 13px;
+
+  color: var(--admin-navy);
+  border: 1px solid #adc4df;
+  border-radius: 18px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Informations générales */
+
+.detail-groupe-informations {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1fr 1fr;
+  gap: 0;
+
+  margin: 0;
+  padding: 22px 24px;
+}
+
+.detail-groupe-informations > div {
+  min-width: 0;
+  padding: 0 22px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.detail-groupe-informations > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.detail-groupe-informations > div:last-child {
+  padding-right: 0;
+}
+
+.detail-groupe-informations dt {
+  margin-bottom: 5px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.detail-groupe-informations dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Affectation des formateurs */
+
+.groupe-affectation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--admin-bordure);
+}
+
+.groupe-affectation-champ {
+  flex: 1;
+  max-width: 540px;
+  min-width: 0;
+}
+
+.admin-page .groupe-affectation .form-select {
+  min-height: 44px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-size: 14px;
+}
+
+.groupe-affectation .admin-bouton-principal {
+  flex-shrink: 0;
+}
+
+/* Tableau des formateurs */
+
+.detail-groupe-table-wrap {
+  padding: 0 14px 12px;
+}
+
+.detail-formateurs-table {
+  min-width: 560px;
+}
+
+.detail-formateurs-table tbody th,
+.detail-formateurs-table tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.detail-formateurs-table tbody th {
+  width: 38%;
+  font-weight: 700;
+}
+
+.detail-groupe-col-action {
+  width: 80px;
+  text-align: center;
+}
+
+.groupe-retirer-formateur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 32px;
+
+  color: var(--admin-corail);
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.groupe-retirer-formateur:hover {
+  color: #ce402b;
+  background: #fff0ed;
+}
+
+.groupe-retirer-formateur:focus-visible,
+.groupe-affectation button:focus-visible {
+  outline: 3px solid var(--admin-corail);
+  outline-offset: 3px;
+}
+
+/* Tableau des stagiaires */
+
+.detail-stagiaires-contenu {
+  padding: 18px 16px;
+}
+
+.detail-stagiaires-table {
+  min-width: 540px;
+}
+
+.detail-stagiaires-table thead th {
+  padding: 10px 16px;
+}
+
+.detail-stagiaires-table tbody th,
+.detail-stagiaires-table tbody td {
+  padding: 11px 16px;
+  vertical-align: middle;
+}
+
+.detail-stagiaires-table tbody th {
+  font-weight: 700;
+}
+
+.detail-stagiaires-table th:first-child {
+  width: 25%;
+}
+
+.detail-stagiaires-table th:nth-child(2) {
+  width: 25%;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .detail-groupe-informations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
+  }
+
+  .detail-groupe-informations > div:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .detail-groupe-card {
+    margin-bottom: 18px;
+  }
+
+  .detail-groupe-entete {
+    padding: 15px 17px;
+  }
+
+  .detail-groupe-titre {
+    gap: 10px;
+  }
+
+  .detail-groupe-titre h2 {
+    font-size: 18px;
+  }
+
+  .detail-groupe-titre > i {
+    font-size: 23px;
+  }
+
+  .detail-groupe-compteur {
+    font-size: 11px;
+  }
+
+  .detail-groupe-entete > .admin-bouton-principal {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .detail-groupe-informations {
+    grid-template-columns: 1fr;
+    gap: 18px;
+
+    padding: 20px 17px;
+  }
+
+  .detail-groupe-informations > div {
+    padding: 0;
+    border-left: none;
+  }
+
+  .detail-groupe-informations dd {
+    font-size: 14px;
+  }
+
+  .groupe-affectation {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 17px;
+  }
+
+  .groupe-affectation-champ {
+    width: 100%;
+    max-width: none;
+  }
+
+  .groupe-affectation .admin-bouton-principal {
+    width: 100%;
+  }
+
+  .detail-groupe-table-wrap {
+    padding: 0 8px 10px;
+  }
+
+  .detail-stagiaires-contenu {
+    padding: 14px 10px;
+  }
+}
