@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Formations — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        href="formations.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <!-- EN-TÊTE -->
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-01">
+            Mardi 1 décembre 2026
+          </time>
+        </p>
+
+        <h1>Formations</h1>
+
+        <p class="admin-bienvenue">
+          Gérez les formations proposées par votre centre.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- LISTE DES FORMATIONS -->
+    <section
+      class="admin-panel formations-panel"
+      aria-labelledby="formations-titre"
+    >
+
+      <div class="formations-toolbar">
+
+        <div class="formations-heading">
+          <h2 id="formations-titre">Liste des formations</h2>
+          <span class="formations-compteur">4 formations</span>
+        </div>
+
+        <a href="ajouter-formation.html" class="admin-bouton-principal">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>Ajouter une formation</span>
+        </a>
+
+      </div>
+
+      <!-- Recherche visuelle pour la maquette -->
+      <div class="formations-recherche">
+        <label for="recherche-formation" class="visually-hidden">
+          Rechercher une formation
+        </label>
+
+        <i class="bi bi-search" aria-hidden="true"></i>
+
+        <input
+          type="search"
+          id="recherche-formation"
+          name="recherche"
+          class="form-control"
+          placeholder="Rechercher une formation..."
+        >
+      </div>
+
+      <div class="formations-table-wrap table-responsive">
+
+        <table class="table admin-table formations-table">
+
+          <caption class="visually-hidden">
+            Liste des formations avec leur description,
+            leur nombre de groupes et leurs actions.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Formation</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="formations-col-groupes">Groupes</th>
+              <th scope="col" class="formations-col-actions">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- FORMATION 1 -->
+            <tr>
+              <td>
+                <span class="formation-nom">DVW</span>
+                <span class="formation-intitule">
+                  Développement web
+                </span>
+              </td>
+
+              <td>
+                Création de sites et d’applications web.
+              </td>
+
+              <td class="formations-col-groupes">
+                <span class="formations-badge-groupe">2 groupes</span>
+              </td>
+
+              <td class="formations-col-actions">
+                <div class="formations-actions">
+
+                  <a
+                    href="modifier-formation.html?id=1"
+                    class="admin-action"
+                    aria-label="Modifier la formation DVW"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action formation-supprimer"
+                    aria-label="Suppression impossible : la formation DVW contient des groupes"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- FORMATION 2 -->
+            <tr>
+              <td>
+                <span class="formation-nom">SC</span>
+                <span class="formation-intitule">
+                  Secrétaire comptable
+                </span>
+              </td>
+
+              <td>
+                Gestion administrative et comptable.
+              </td>
+
+              <td class="formations-col-groupes">
+                <span class="formations-badge-groupe">2 groupes</span>
+              </td>
+
+              <td class="formations-col-actions">
+                <div class="formations-actions">
+
+                  <a
+                    href="modifier-formation.html?id=2"
+                    class="admin-action"
+                    aria-label="Modifier la formation SC"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action formation-supprimer"
+                    aria-label="Suppression impossible : la formation SC contient des groupes"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- FORMATION 3 -->
+            <tr>
+              <td>
+                <span class="formation-nom">AD</span>
+                <span class="formation-intitule">
+                  Assistant de direction
+                </span>
+              </td>
+
+              <td>
+                Organisation et assistance administrative.
+              </td>
+
+              <td class="formations-col-groupes">
+                <span class="formations-badge-groupe">2 groupes</span>
+              </td>
+
+              <td class="formations-col-actions">
+                <div class="formations-actions">
+
+                  <a
+                    href="modifier-formation.html?id=3"
+                    class="admin-action"
+                    aria-label="Modifier la formation AD"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action formation-supprimer"
+                    aria-label="Suppression impossible : la formation AD contient des groupes"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- FORMATION 4 -->
+            <tr>
+              <td>
+                <span class="formation-nom">CIP</span>
+                <span class="formation-intitule">
+                  Conseiller en insertion professionnelle
+                </span>
+              </td>
+
+              <td>
+                Accompagnement vers l’emploi.
+              </td>
+
+              <td class="formations-col-groupes">
+                <span class="formations-badge-groupe">0 groupe</span>
+              </td>
+
+              <td class="formations-col-actions">
+                <div class="formations-actions">
+
+                  <a
+                    href="modifier-formation.html?id=4"
+                    class="admin-action"
+                    aria-label="Modifier la formation CIP"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <!-- Action à relier au traitement PHP ensuite -->
+                  <button
+                    type="button"
+                    class="admin-action formation-supprimer"
+                    aria-label="Supprimer la formation CIP"
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="formations-bas">
+        <p>4 formations affichées</p>
+      </div>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
