@@ -60,7 +60,7 @@ img {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 32px 0 20px;
+  padding: 16px 0 12px;
 
   display: flex;
   flex-direction: column;
@@ -72,20 +72,20 @@ img {
 ========================= */
 
 .connexion-header {
-  margin-bottom: 32px;
-  padding-left: 12px;
+  margin-bottom: 18px;
+  text-align: center;
 }
 
 .marque {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   text-decoration: none;
 }
 
 .marque-logo {
-  width: 76px;
-  height: 64px;
+  width: 52px;
+  height: 44px;
   flex-shrink: 0;
   color: var(--bleu-nuit);
 }
@@ -93,19 +93,20 @@ img {
 .marque-texte {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  text-align: left;
 }
 
 .marque-nom {
-  font-size: clamp(26px, 2.6vw, 39px);
+  font-size: clamp(20px, 2vw, 28px);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -1.4px;
+  letter-spacing: -1.2px;
 }
 
 .marque-description {
-  font-size: clamp(12px, 1.4vw, 18px);
-  line-height: 1.5;
+  font-size: clamp(11px, 1.1vw, 14px);
+  line-height: 1.4;
 }
 
 /* =========================
@@ -129,8 +130,8 @@ img {
 .connexion-presentation {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 40px 32px 30px;
+  gap: 18px;
+  padding: 26px 28px 20px;
 
   background: linear-gradient(
     135deg,
@@ -144,10 +145,10 @@ img {
 }
 
 .texte-accent {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   color: var(--corail);
 
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
   letter-spacing: 1.2px;
@@ -155,25 +156,25 @@ img {
 }
 
 .connexion-presentation h2 {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
 
-  font-size: clamp(30px, 3.2vw, 46px);
+  font-size: clamp(22px, 2.4vw, 32px);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.3px;
 }
 
 .presentation-description {
   max-width: 470px;
   margin: 0;
 
-  font-size: clamp(16px, 1.5vw, 20px);
-  line-height: 1.6;
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.5;
 }
 
 .presentation-photo {
   width: 100%;
-  height: clamp(210px, 21vw, 290px);
+  height: clamp(130px, 14vw, 190px);
   margin-top: auto;
 
   object-fit: cover;
@@ -189,43 +190,43 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 44px;
+  padding: 26px 36px;
 }
 
 .formulaire-introduction {
-  margin-bottom: 32px;
+  margin-bottom: 18px;
 }
 
 .formulaire-introduction .texte-accent {
-  margin-bottom: 22px;
-  font-size: 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
 }
 
 .connexion-formulaire h1 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
 
-  font-size: clamp(27px, 2.6vw, 37px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -1.3px;
+  letter-spacing: -1.2px;
 }
 
 .formulaire-description {
   margin: 0;
   color: var(--texte-secondaire);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .champ {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .champ label {
   display: block;
-  margin-bottom: 11px;
+  margin-bottom: 8px;
 
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -233,8 +234,8 @@ img {
 .champ input {
   display: block;
   width: 100%;
-  height: 52px;
-  padding: 12px 17px;
+  height: 44px;
+  padding: 10px 15px;
 
   color: var(--bleu-nuit);
   background: var(--blanc);
@@ -289,16 +290,16 @@ img {
   gap: 16px;
 
   width: 100%;
-  min-height: 54px;
-  margin-top: 32px;
-  padding: 14px 20px;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px 20px;
 
   color: var(--blanc);
   background: var(--bleu-bouton);
   border: none;
   border-radius: 11px;
 
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 
@@ -331,7 +332,7 @@ img {
   align-items: flex-start;
   gap: 12px;
 
-  margin-top: 30px;
+  margin-top: 18px;
   color: var(--texte-secondaire);
 }
 
@@ -366,14 +367,14 @@ img {
 ========================= */
 
 .connexion-footer {
-  padding-top: 28px;
+  padding-top: 16px;
   text-align: center;
 }
 
 .connexion-footer p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 /* =========================
