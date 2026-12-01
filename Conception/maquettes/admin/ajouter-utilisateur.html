@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ajouter un utilisateur — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link active">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <h1>Ajouter un utilisateur</h1>
+
+        <p class="admin-bienvenue">
+          Créez un compte pour un stagiaire ou un formateur.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <a href="utilisateurs.html" class="admin-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour aux utilisateurs</span>
+    </a>
+
+    <!-- FORMULAIRE -->
+    <section
+      class="admin-panel admin-form-panel"
+      aria-labelledby="utilisateur-form-titre"
+    >
+
+      <div class="admin-form-heading">
+
+        <span class="admin-form-icon">
+          <i class="bi bi-person-plus" aria-hidden="true"></i>
+        </span>
+
+        <h2 id="utilisateur-form-titre">
+          Informations de l’utilisateur
+        </h2>
+
+      </div>
+
+      <!-- Le traitement PHP sera ajouté ensuite. -->
+      <form action="#" method="post" class="admin-form">
+
+        <div class="row gx-4">
+
+          <div class="col-12 col-md-6">
+            <div class="admin-form-champ">
+
+              <label for="nom">
+                Nom
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                class="form-control"
+                placeholder="Ex. : Morel"
+                autocomplete="family-name"
+                maxlength="50"
+                required
+              >
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="admin-form-champ">
+
+              <label for="prenom">
+                Prénom
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <input
+                type="text"
+                id="prenom"
+                name="prenom"
+                class="form-control"
+                placeholder="Ex. : Lina"
+                autocomplete="given-name"
+                maxlength="50"
+                required
+              >
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="admin-form-champ">
+
+          <label for="email">
+            Adresse e-mail
+            <span class="admin-obligatoire" aria-hidden="true">*</span>
+            <span class="visually-hidden">(obligatoire)</span>
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="prenom.nom@exemple.fr"
+            autocomplete="off"
+            maxlength="100"
+            required
+          >
+
+        </div>
+
+        <div class="admin-form-champ">
+
+          <label for="mot-de-passe">
+            Mot de passe initial
+            <span class="admin-obligatoire" aria-hidden="true">*</span>
+            <span class="visually-hidden">(obligatoire)</span>
+          </label>
+
+          <input
+            type="password"
+            id="mot-de-passe"
+            name="mot_de_passe"
+            class="form-control"
+            placeholder="••••••••"
+            autocomplete="new-password"
+            minlength="8"
+            aria-describedby="aide-mot-de-passe"
+            required
+          >
+
+          <p id="aide-mot-de-passe" class="utilisateur-form-aide">
+            Au moins 8 caractères.
+          </p>
+
+        </div>
+
+        <div class="row gx-4">
+
+          <div class="col-12 col-md-6">
+            <div class="admin-form-champ">
+
+              <label for="role">
+                Rôle
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <select
+                id="role"
+                name="role"
+                class="form-select"
+                required
+              >
+                <option value="stagiaire" selected>Stagiaire</option>
+                <option value="formateur">Formateur</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="admin-form-champ" id="champ-groupe">
+
+              <label for="groupe">
+                Groupe
+                <span
+                  id="groupe-obligatoire"
+                  class="admin-obligatoire"
+                  aria-hidden="true"
+                >*</span>
+              </label>
+
+              <select
+                id="groupe"
+                name="id_groupe"
+                class="form-select"
+                aria-describedby="aide-groupe"
+                required
+              >
+                <option value="" selected>
+                  Sélectionner un groupe
+                </option>
+
+                <option value="1">DVW — Groupe 1</option>
+                <option value="2">DVW — Groupe 2</option>
+                <option value="3">SC — Groupe 1</option>
+                <option value="4">SC — Groupe 2</option>
+                <option value="5">AD — Groupe 1</option>
+                <option value="6">AD — Groupe 2</option>
+              </select>
+
+              <p
+                id="aide-groupe"
+                class="utilisateur-form-aide"
+                aria-live="polite"
+              >
+                Le groupe est obligatoire pour un stagiaire.
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+        <p class="utilisateur-compte-info">
+          Le compte sera actif dès sa création.
+        </p>
+
+        <div class="admin-form-actions">
+
+          <a href="utilisateurs.html" class="admin-bouton-secondaire">
+            Annuler
+          </a>
+
+          <button type="submit" class="admin-bouton-principal">
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            <span>Créer le compte</span>
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const role = document.getElementById("role");
+    const groupe = document.getElementById("groupe");
+    const champGroupe = document.getElementById("champ-groupe");
+    const etoileGroupe = document.getElementById("groupe-obligatoire");
+    const aideGroupe = document.getElementById("aide-groupe");
+
+    // Adapter le champ Groupe au rôle sélectionné.
+    function actualiserGroupe() {
+      const estStagiaire = role.value === "stagiaire";
+
+      groupe.disabled = !estStagiaire;
+      groupe.required = estStagiaire;
+      etoileGroupe.hidden = !estStagiaire;
+
+      champGroupe.classList.toggle("groupe-desactive", !estStagiaire);
+
+      if (estStagiaire) {
+        aideGroupe.textContent =
+          "Le groupe est obligatoire pour un stagiaire.";
+      } else {
+        groupe.value = "";
+
+        aideGroupe.textContent =
+          "Les formateurs sont affectés depuis le détail d’un groupe.";
+      }
+    }
+
+    // Préremplissage depuis le bouton « Ajouter un stagiaire ».
+    const parametres = new URLSearchParams(window.location.search);
+    const groupeDemande = parametres.get("id_groupe");
+
+    if (parametres.get("role") === "stagiaire") {
+      role.value = "stagiaire";
+
+      // Ne sélectionner que les groupes présents dans la liste.
+      for (const option of groupe.options) {
+        if (option.value !== "" && option.value === groupeDemande) {
+          groupe.value = groupeDemande;
+          break;
+        }
+      }
+    }
+
+    role.addEventListener("change", actualiserGroupe);
+
+    actualiserGroupe();
+  </script>
+
+</body>
+</html>

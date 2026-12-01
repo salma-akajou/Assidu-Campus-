@@ -2932,3 +2932,47 @@ img {
     grid-column: auto;
   }
 }
+
+/* =========================
+   AJOUT D'UN UTILISATEUR
+========================= */
+
+.utilisateur-form-aide {
+  margin: 7px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.utilisateur-compte-info {
+  margin: 2px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Groupe désactivé pour un formateur */
+
+.admin-page .admin-form .form-select:disabled {
+  color: #7c8492;
+  background-color: #f0f2f5;
+  border-color: #d7dce4;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.groupe-desactive label {
+  color: var(--admin-secondaire);
+}
+
+@media (max-width: 575px) {
+  .utilisateur-form-aide {
+    font-size: 12px;
+  }
+
+  .utilisateur-compte-info {
+    font-size: 13px;
+  }
+}
