@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Groupes — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a
+        href="groupes.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-01">
+            Mardi 1 décembre 2026
+          </time>
+        </p>
+
+        <h1>Groupes</h1>
+
+        <p class="admin-bienvenue">
+          Organisez les groupes de vos formations.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- LISTE DES GROUPES -->
+    <section
+      class="admin-panel groupes-panel"
+      aria-labelledby="groupes-titre"
+    >
+
+      <div class="groupes-toolbar">
+
+        <div class="groupes-heading">
+          <h2 id="groupes-titre">Liste des groupes</h2>
+          <span class="groupes-compteur">6 groupes</span>
+        </div>
+
+        <a href="ajouter-groupe.html" class="admin-bouton-principal">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>Ajouter un groupe</span>
+        </a>
+
+      </div>
+
+      <!-- Filtres visuels pour la maquette -->
+      <div class="groupes-filtres">
+
+        <div class="groupes-recherche">
+          <label for="recherche-groupe" class="visually-hidden">
+            Rechercher un groupe
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="recherche-groupe"
+            name="recherche"
+            class="form-control"
+            placeholder="Rechercher un groupe..."
+          >
+        </div>
+
+        <div class="groupes-filtre-formation">
+          <label for="filtre-formation">Formation</label>
+
+          <select
+            id="filtre-formation"
+            name="formation"
+            class="form-select"
+          >
+            <option value="" selected>Toutes les formations</option>
+            <option value="1">DVW</option>
+            <option value="2">SC</option>
+            <option value="3">AD</option>
+            <option value="4">CIP</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="groupes-table-wrap table-responsive">
+
+        <table class="table admin-table groupes-table">
+
+          <caption class="visually-hidden">
+            Liste des groupes avec leur formation, leur période,
+            leurs stagiaires et leurs formateurs.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Groupe</th>
+              <th scope="col">Formation</th>
+              <th scope="col">Période</th>
+              <th scope="col" class="groupes-col-effectif">Stagiaires</th>
+              <th scope="col">Formateurs</th>
+              <th scope="col" class="groupes-col-actions">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- GROUPE 1 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">DVW — Groupe 1</span>
+              </td>
+
+              <td>DVW</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2026-10-13">
+                    <span class="visually-hidden">Du </span>13/10/2026
+                  </time>
+                  <time datetime="2027-05-19">
+                    <span class="visually-hidden">au </span>19/05/2027
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Karim Ali</li>
+                  <li>Sarah Martin</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=1"
+                    class="admin-action"
+                    aria-label="Consulter DVW Groupe 1"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=1"
+                    class="admin-action"
+                    aria-label="Modifier DVW Groupe 1"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : DVW Groupe 1 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- GROUPE 2 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">DVW — Groupe 2</span>
+              </td>
+
+              <td>DVW</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2026-10-13">
+                    <span class="visually-hidden">Du </span>13/10/2026
+                  </time>
+                  <time datetime="2027-05-19">
+                    <span class="visually-hidden">au </span>19/05/2027
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Karim Ali</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=2"
+                    class="admin-action"
+                    aria-label="Consulter DVW Groupe 2"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=2"
+                    class="admin-action"
+                    aria-label="Modifier DVW Groupe 2"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : DVW Groupe 2 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- GROUPE 3 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">SC — Groupe 1</span>
+              </td>
+
+              <td>SC</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2026-02-09">
+                    <span class="visually-hidden">Du </span>09/02/2026
+                  </time>
+                  <time datetime="2026-10-30">
+                    <span class="visually-hidden">au </span>30/10/2026
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Sarah Martin</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=3"
+                    class="admin-action"
+                    aria-label="Consulter SC Groupe 1"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=3"
+                    class="admin-action"
+                    aria-label="Modifier SC Groupe 1"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : SC Groupe 1 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- GROUPE 4 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">SC — Groupe 2</span>
+              </td>
+
+              <td>SC</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2027-01-04">
+                    <span class="visually-hidden">Du </span>04/01/2027
+                  </time>
+                  <time datetime="2027-07-30">
+                    <span class="visually-hidden">au </span>30/07/2027
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Leïla Ahmed</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=4"
+                    class="admin-action"
+                    aria-label="Consulter SC Groupe 2"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=4"
+                    class="admin-action"
+                    aria-label="Modifier SC Groupe 2"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : SC Groupe 2 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- GROUPE 5 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">AD — Groupe 1</span>
+              </td>
+
+              <td>AD</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2026-07-01">
+                    <span class="visually-hidden">Du </span>01/07/2026
+                  </time>
+                  <time datetime="2027-07-01">
+                    <span class="visually-hidden">au </span>01/07/2027
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Nadia Omar</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=5"
+                    class="admin-action"
+                    aria-label="Consulter AD Groupe 1"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=5"
+                    class="admin-action"
+                    aria-label="Modifier AD Groupe 1"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : AD Groupe 1 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- GROUPE 6 -->
+            <tr>
+              <td>
+                <span class="groupe-nom">AD — Groupe 2</span>
+              </td>
+
+              <td>AD</td>
+
+              <td>
+                <div class="groupe-periode">
+                  <time datetime="2026-07-01">
+                    <span class="visually-hidden">Du </span>01/07/2026
+                  </time>
+                  <time datetime="2027-07-01">
+                    <span class="visually-hidden">au </span>01/07/2027
+                  </time>
+                </div>
+              </td>
+
+              <td class="groupes-col-effectif">
+                <span class="groupe-effectif">14</span>
+              </td>
+
+              <td>
+                <ul class="groupe-formateurs">
+                  <li>Nadia Omar</li>
+                  <li>Yacine Said</li>
+                </ul>
+              </td>
+
+              <td class="groupes-col-actions">
+                <div class="groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=6"
+                    class="admin-action"
+                    aria-label="Consulter AD Groupe 2"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="modifier-groupe.html?id=6"
+                    class="admin-action"
+                    aria-label="Modifier AD Groupe 2"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="admin-action groupe-supprimer"
+                    aria-label="Suppression impossible : AD Groupe 2 contient des données liées"
+                    disabled
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="groupes-bas">
+        <p>6 groupes affichés</p>
+      </div>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
