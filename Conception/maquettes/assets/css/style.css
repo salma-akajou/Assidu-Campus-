@@ -5504,3 +5504,307 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   TABLEAU DE BORD STAGIAIRE
+========================= */
+
+/* Cartes et en-têtes */
+
+.stagiaire-card {
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid var(--admin-bordure);
+  border-radius: 14px;
+}
+
+.stagiaire-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding: 15px 22px;
+  background: var(--admin-bleu-clair);
+}
+
+.stagiaire-card-header h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+/* Ma formation */
+
+.stagiaire-formation-informations {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+
+  margin: 0;
+  padding: 23px 24px;
+}
+
+.stagiaire-formation-item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  min-width: 0;
+  padding: 0 23px;
+
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.stagiaire-formation-item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.stagiaire-formation-item:last-child {
+  padding-right: 0;
+}
+
+.stagiaire-formation-item > i {
+  flex-shrink: 0;
+
+  color: var(--admin-navy);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.stagiaire-formation-item > div {
+  min-width: 0;
+}
+
+.stagiaire-formation-item dt {
+  margin-bottom: 5px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.stagiaire-formation-item dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Bilan */
+
+.stagiaire-bilan-description {
+  margin: 20px 3px 16px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.stagiaire-stat-card {
+  min-height: 112px;
+  gap: 22px;
+  padding: 23px;
+}
+
+.stagiaire-stat-card .admin-stat-icon {
+  width: 63px;
+  height: 63px;
+}
+
+.stagiaire-stat-card .admin-stat-icon i {
+  font-size: 33px;
+}
+
+.stagiaire-stat-card h3 {
+  margin: 0 0 8px;
+
+  color: var(--admin-secondaire);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stagiaire-stat-card .admin-stat-value {
+  font-size: 37px;
+}
+
+/* Dernières présences */
+
+.stagiaire-presences-card {
+  margin-top: 25px;
+}
+
+.stagiaire-card-contenu {
+  padding: 13px 12px 6px;
+}
+
+.stagiaire-presences-table {
+  min-width: 850px;
+  font-size: 14px;
+}
+
+.stagiaire-presences-table thead th {
+  padding: 12px 15px;
+}
+
+.stagiaire-presences-table tbody td {
+  height: 57px;
+  padding: 12px 15px;
+  vertical-align: middle;
+}
+
+.stagiaire-presences-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stagiaire-col-actions {
+  width: 115px;
+  text-align: center;
+}
+
+.stagiaire-texte-secondaire {
+  color: var(--admin-secondaire);
+  font-size: 13px;
+}
+
+/* Badges */
+
+.stagiaire-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 12px;
+
+  border-radius: 18px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.stagiaire-badge-present {
+  color: #286322;
+  background: #d9efd6;
+}
+
+.stagiaire-badge-absent {
+  color: #b93725;
+  background: #ffdad4;
+}
+
+.stagiaire-badge-retard {
+  color: #965600;
+  background: #ffedc6;
+}
+
+/* Boutons */
+
+.stagiaire-bouton-justifier {
+  min-height: 33px;
+  padding: 6px 17px;
+
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.stagiaire-bouton-voir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 47px;
+  height: 32px;
+
+  color: var(--admin-navy);
+  background: #ffffff;
+  border: 1px solid var(--admin-navy);
+  border-radius: 7px;
+
+  font-size: 22px;
+  line-height: 1;
+}
+
+.stagiaire-bouton-voir:hover {
+  color: var(--admin-navy);
+  background: #eef5fd;
+}
+
+/* Pied de page */
+
+.stagiaire-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--admin-bordure);
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .stagiaire-formation-informations {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stagiaire-formation-item {
+    padding: 0;
+    border-left: none;
+  }
+
+  .stagiaire-stat-card {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .stagiaire-stat-card .admin-stat-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .stagiaire-stat-card .admin-stat-icon i {
+    font-size: 27px;
+  }
+
+  .stagiaire-stat-card h3 {
+    font-size: 13px;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .stagiaire-card-header {
+    padding: 15px 18px;
+  }
+
+  .stagiaire-card-header h2 {
+    font-size: 20px;
+  }
+
+  .stagiaire-formation-informations {
+    padding: 20px 18px;
+  }
+
+  .stagiaire-stat-card {
+    min-height: 96px;
+  }
+
+  .stagiaire-stat-card .admin-stat-value {
+    font-size: 32px;
+  }
+
+  .stagiaire-card-contenu {
+    padding: 12px 8px 5px;
+  }
+}

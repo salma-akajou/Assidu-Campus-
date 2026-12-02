@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tableau de bord stagiaire — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page stagiaire-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace stagiaire
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation stagiaire">
+
+      <a
+        href="dashboard.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Mes présences</span>
+      </a>
+
+      <a href="mon-profil.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-02">
+            Mercredi 2 décembre 2026
+          </time>
+        </p>
+
+        <h1>Tableau de bord</h1>
+
+        <p class="admin-bienvenue">
+          Bonjour Lina, retrouvez le suivi de votre présence en formation.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">LM</span>
+
+        <div>
+          <p class="admin-identite-nom">Lina Morel</p>
+          <p class="admin-identite-role">Stagiaire</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- MA FORMATION -->
+    <section
+      class="stagiaire-card"
+      aria-labelledby="formation-titre"
+    >
+
+      <div class="stagiaire-card-header">
+        <h2 id="formation-titre">Ma formation</h2>
+      </div>
+
+      <dl class="stagiaire-formation-informations">
+
+        <div class="stagiaire-formation-item">
+          <i class="bi bi-mortarboard" aria-hidden="true"></i>
+
+          <div>
+            <dt>Formation</dt>
+            <dd>Développement web</dd>
+          </div>
+        </div>
+
+        <div class="stagiaire-formation-item">
+          <i class="bi bi-people" aria-hidden="true"></i>
+
+          <div>
+            <dt>Groupe</dt>
+            <dd>DVW — Groupe 1</dd>
+          </div>
+        </div>
+
+        <div class="stagiaire-formation-item">
+          <i class="bi bi-calendar" aria-hidden="true"></i>
+
+          <div>
+            <dt>Période</dt>
+            <dd>
+              Du <time datetime="2026-10-13">13/10/2026</time>
+              au <time datetime="2027-05-19">19/05/2027</time>
+            </dd>
+          </div>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- BILAN -->
+    <section aria-labelledby="bilan-titre">
+
+      <h2 id="bilan-titre" class="stagiaire-bilan-description">
+        Bilan depuis le début de la formation · En demi-journées.
+      </h2>
+
+      <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+          <article class="admin-stat-card stagiaire-stat-card">
+
+            <span class="admin-stat-icon">
+              <i class="bi bi-check-lg" aria-hidden="true"></i>
+            </span>
+
+            <div>
+              <h3>Présences</h3>
+              <p class="admin-stat-value">24</p>
+            </div>
+
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="admin-stat-card stagiaire-stat-card">
+
+            <span class="admin-stat-icon">
+              <i class="bi bi-calendar-x" aria-hidden="true"></i>
+            </span>
+
+            <div>
+              <h3>Absences</h3>
+              <p class="admin-stat-value">3</p>
+            </div>
+
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="admin-stat-card stagiaire-stat-card">
+
+            <span class="admin-stat-icon">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+            </span>
+
+            <div>
+              <h3>Retards</h3>
+              <p class="admin-stat-value">2</p>
+            </div>
+
+          </article>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DERNIÈRES PRÉSENCES -->
+    <section
+      class="stagiaire-card stagiaire-presences-card"
+      aria-labelledby="dernieres-presences-titre"
+    >
+
+      <div class="stagiaire-card-header">
+
+        <h2 id="dernieres-presences-titre">
+          Mes dernières présences
+        </h2>
+
+        <a href="mes-presences.html" class="admin-lien-corail">
+          Tout consulter
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+
+      </div>
+
+      <div class="stagiaire-card-contenu">
+
+        <div class="table-responsive">
+
+          <table class="table admin-table stagiaire-presences-table">
+
+            <caption class="visually-hidden">
+              Les dernières situations de présence de Lina Morel.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Demi-journée</th>
+                <th scope="col">Situation</th>
+                <th scope="col">Retard</th>
+                <th scope="col">Justificatif</th>
+                <th scope="col" class="stagiaire-col-actions">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <!-- PRÉSENCE -->
+              <tr>
+                <td>
+                  <time datetime="2026-12-01">01/12/2026</time>
+                </td>
+
+                <td>Matin</td>
+
+                <td>
+                  <span class="stagiaire-badge stagiaire-badge-present">
+                    Présent
+                  </span>
+                </td>
+
+                <td>—</td>
+                <td>—</td>
+                <td class="stagiaire-col-actions">—</td>
+              </tr>
+
+              <!-- ABSENCE SANS JUSTIFICATIF -->
+              <tr>
+                <td>
+                  <time datetime="2026-11-30">30/11/2026</time>
+                </td>
+
+                <td>Après-midi</td>
+
+                <td>
+                  <span class="stagiaire-badge stagiaire-badge-absent">
+                    Absent
+                  </span>
+                </td>
+
+                <td>—</td>
+
+                <td>
+                  <span class="stagiaire-texte-secondaire">
+                    Aucun dépôt
+                  </span>
+                </td>
+
+                <td class="stagiaire-col-actions">
+                  <a
+                    href="justifier-absence.html?id_presence=2"
+                    class="admin-bouton-principal stagiaire-bouton-justifier"
+                  >
+                    Justifier
+                  </a>
+                </td>
+              </tr>
+
+              <!-- RETARD -->
+              <tr>
+                <td>
+                  <time datetime="2026-11-30">30/11/2026</time>
+                </td>
+
+                <td>Matin</td>
+
+                <td>
+                  <span class="stagiaire-badge stagiaire-badge-retard">
+                    En retard
+                  </span>
+                </td>
+
+                <td>15 min</td>
+                <td>—</td>
+                <td class="stagiaire-col-actions">—</td>
+              </tr>
+
+              <!-- ABSENCE AVEC JUSTIFICATIF ACCEPTÉ -->
+              <tr>
+                <td>
+                  <time datetime="2026-11-27">27/11/2026</time>
+                </td>
+
+                <td>Matin</td>
+
+                <td>
+                  <span class="stagiaire-badge stagiaire-badge-present">
+                    Absence justifiée
+                  </span>
+                </td>
+
+                <td>—</td>
+
+                <td>
+                  <span class="stagiaire-badge stagiaire-badge-present">
+                    Accepté
+                  </span>
+                </td>
+
+                <td class="stagiaire-col-actions">
+                  <a
+                    href="justifier-absence.html?id_presence=4"
+                    class="stagiaire-bouton-voir"
+                    aria-label="Consulter mon justificatif pour le matin du 27 novembre"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer class="admin-footer stagiaire-footer">
+      <p>Assidu’Campus · Espace stagiaire</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
