@@ -4893,3 +4893,227 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   DÉTAIL GROUPE — FORMATEUR
+========================= */
+
+/* Informations générales */
+
+.formateur-detail-panel {
+  margin-top: 0;
+  padding: 24px;
+}
+
+.formateur-detail-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--admin-bordure);
+}
+
+.formateur-detail-titre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.formateur-detail-titre > i {
+  color: var(--admin-navy);
+  font-size: 29px;
+  line-height: 1;
+}
+
+.formateur-detail-titre h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+
+.formateur-detail-informations {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr 1fr;
+
+  margin: 0;
+}
+
+.formateur-detail-informations > div {
+  min-width: 0;
+  padding: 0 23px;
+
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.formateur-detail-informations > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.formateur-detail-informations > div:last-child {
+  padding-right: 0;
+}
+
+.formateur-detail-informations dt {
+  margin-bottom: 7px;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.formateur-detail-informations dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Liste des stagiaires */
+
+.formateur-detail-stagiaires {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.formateur-detail-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 13px;
+
+  color: var(--admin-navy);
+  background: var(--admin-bleu-clair);
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.formateur-detail-table-wrap {
+  margin-top: 24px;
+
+  border: 1px solid var(--admin-bordure);
+  border-radius: 11px;
+}
+
+.formateur-detail-table {
+  min-width: 600px;
+  font-size: 14px;
+}
+
+.formateur-detail-table thead th {
+  padding: 14px 18px;
+}
+
+.formateur-detail-table tbody th,
+.formateur-detail-table tbody td {
+  height: 53px;
+  padding: 13px 18px;
+  vertical-align: middle;
+}
+
+.formateur-detail-table tbody th {
+  width: 25%;
+  font-weight: 700;
+}
+
+.formateur-detail-table th:nth-child(2) {
+  width: 25%;
+}
+
+.formateur-detail-table tbody tr:last-child th,
+.formateur-detail-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.formateur-detail-total {
+  margin: 18px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .formateur-detail-informations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
+  }
+
+  .formateur-detail-informations > div:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .formateur-detail-titre h2 {
+    font-size: 22px;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .formateur-detail-panel,
+  .formateur-detail-stagiaires {
+    padding: 18px;
+  }
+
+  .formateur-detail-entete {
+    align-items: stretch;
+  }
+
+  .formateur-detail-entete > .admin-bouton-principal {
+    width: 100%;
+  }
+
+  .formateur-detail-titre {
+    gap: 10px;
+  }
+
+  .formateur-detail-titre h2 {
+    font-size: 20px;
+  }
+
+  .formateur-detail-titre > i {
+    font-size: 25px;
+  }
+
+  .formateur-detail-informations {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .formateur-detail-informations > div {
+    padding: 0;
+    border-left: none;
+  }
+
+  .formateur-detail-informations dd {
+    font-size: 15px;
+  }
+
+  .formateur-detail-compteur {
+    font-size: 12px;
+  }
+
+  .formateur-detail-table-wrap {
+    margin-top: 20px;
+  }
+}
