@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Justifier une absence — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page stagiaire-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace stagiaire
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation stagiaire">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-presences.html" class="admin-nav-link active">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Mes présences</span>
+      </a>
+
+      <a href="mon-profil.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <h1>Justifier une absence</h1>
+
+        <p class="admin-bienvenue">
+          Transmettez votre document à l’administration du centre.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">LM</span>
+
+        <div>
+          <p class="admin-identite-nom">Lina Morel</p>
+          <p class="admin-identite-role">Stagiaire</p>
+        </div>
+      </div>
+
+    </header>
+
+    <a href="mes-presences.html" class="admin-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour à mes présences</span>
+    </a>
+
+    <!-- INFORMATIONS EN LECTURE SEULE -->
+    <section
+      class="stagiaire-card depot-absence-card"
+      aria-labelledby="absence-titre"
+    >
+
+      <div class="stagiaire-card-header depot-section-header">
+        <i class="bi bi-calendar" aria-hidden="true"></i>
+        <h2 id="absence-titre">Absence concernée</h2>
+      </div>
+
+      <dl class="depot-absence-informations">
+
+        <div>
+          <dt>Groupe</dt>
+          <dd>DVW — Groupe 1</dd>
+        </div>
+
+        <div>
+          <dt>Date</dt>
+          <dd>
+            <time datetime="2026-11-30">30/11/2026</time>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Demi-journée</dt>
+          <dd>Après-midi</dd>
+        </div>
+
+        <div>
+          <dt>Situation</dt>
+          <dd>
+            <span class="stagiaire-badge stagiaire-badge-absent">
+              Absent
+            </span>
+          </dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- DÉPÔT DU JUSTIFICATIF -->
+    <section
+      class="stagiaire-card depot-justificatif-card"
+      aria-labelledby="depot-titre"
+    >
+
+      <div class="stagiaire-card-header depot-section-header">
+        <i class="bi bi-file-earmark" aria-hidden="true"></i>
+        <h2 id="depot-titre">Mon justificatif</h2>
+      </div>
+
+      <div class="depot-form-contenu">
+
+        <!-- Le traitement PHP sera ajouté ensuite. -->
+        <form
+          action="#"
+          method="post"
+          enctype="multipart/form-data"
+          class="depot-form"
+        >
+
+          <input type="hidden" name="id_presence" value="2">
+
+          <div class="depot-form-champ">
+
+            <label for="document">
+              Document justificatif
+              <span class="admin-obligatoire" aria-hidden="true">*</span>
+              <span class="visually-hidden">(obligatoire)</span>
+            </label>
+
+            <input
+              type="file"
+              id="document"
+              name="document"
+              class="form-control"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+              aria-describedby="aide-document"
+              required
+            >
+
+            <p id="aide-document" class="depot-form-aide">
+              Formats acceptés : PDF, JPG ou PNG.
+            </p>
+
+          </div>
+
+          <div class="depot-form-champ">
+
+            <label for="explication">
+              Explication
+              <span class="depot-facultatif">(facultative)</span>
+            </label>
+
+            <textarea
+              id="explication"
+              name="explication"
+              class="form-control"
+              rows="5"
+              placeholder="Précisez le motif de votre absence..."
+            ></textarea>
+
+          </div>
+
+          <p class="depot-information">
+            Votre justificatif sera examiné par l’administration.
+          </p>
+
+          <div class="admin-form-actions">
+
+            <a href="mes-presences.html" class="admin-bouton-secondaire">
+              Annuler
+            </a>
+
+            <button type="submit" class="admin-bouton-principal">
+              <i class="bi bi-check-lg" aria-hidden="true"></i>
+              <span>Envoyer le justificatif</span>
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <footer class="admin-footer stagiaire-footer">
+      <p>Assidu’Campus · Espace stagiaire</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

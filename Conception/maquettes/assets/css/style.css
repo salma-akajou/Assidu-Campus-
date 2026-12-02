@@ -5992,3 +5992,232 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   JUSTIFIER UNE ABSENCE
+========================= */
+
+/* En-têtes */
+
+.depot-section-header {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.depot-section-header > i {
+  color: var(--admin-navy);
+  font-size: 27px;
+  line-height: 1;
+}
+
+/* Informations de l’absence */
+
+.depot-absence-informations {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.05fr 0.9fr;
+
+  margin: 0;
+  padding: 23px 24px;
+}
+
+.depot-absence-informations > div {
+  min-width: 0;
+  padding: 0 23px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.depot-absence-informations > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.depot-absence-informations > div:last-child {
+  padding-right: 0;
+}
+
+.depot-absence-informations dt {
+  margin-bottom: 7px;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.depot-absence-informations dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Carte du formulaire */
+
+.depot-justificatif-card {
+  margin-top: 24px;
+}
+
+.depot-form-contenu {
+  padding: 23px 24px;
+}
+
+.depot-form-champ {
+  margin-bottom: 24px;
+}
+
+.depot-form-champ label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: var(--admin-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.depot-facultatif {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Champs */
+
+.admin-page .depot-form .form-control {
+  min-height: 46px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.admin-page .depot-form textarea.form-control {
+  min-height: 145px;
+  padding: 12px 15px;
+
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.admin-page .depot-form .form-control::placeholder {
+  color: #768195;
+  opacity: 1;
+}
+
+.admin-page .depot-form .form-control:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+/* Sélection du fichier */
+
+.admin-page .depot-form input[type="file"] {
+  padding: 8px 12px;
+}
+
+.admin-page .depot-form input[type="file"]::file-selector-button {
+  margin: -8px 14px -8px -12px;
+  padding: 12px 16px;
+
+  color: var(--admin-navy);
+  background: #edf0f4;
+  border: none;
+  border-right: 1px solid #d5dce6;
+
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-page .depot-form input[type="file"]::file-selector-button:hover {
+  background: #e2eaf4;
+}
+
+/* Textes d’aide */
+
+.depot-form-aide {
+  margin: 7px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.depot-information {
+  margin: 0;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Actions */
+
+.depot-form .admin-form-actions {
+  margin-top: 20px;
+}
+
+.depot-form button:focus-visible {
+  outline: 3px solid var(--admin-corail);
+  outline-offset: 4px;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .depot-absence-informations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
+  }
+
+  .depot-absence-informations > div:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .depot-absence-informations {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 18px;
+  }
+
+  .depot-absence-informations > div {
+    padding: 0;
+    border-left: none;
+  }
+
+  .depot-absence-informations dd {
+    font-size: 15px;
+  }
+
+  .depot-form-contenu {
+    padding: 20px 18px;
+  }
+
+  .depot-form-champ label {
+    font-size: 15px;
+  }
+
+  .depot-facultatif {
+    font-size: 13px;
+  }
+
+  .depot-form .admin-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .depot-form .admin-form-actions > a,
+  .depot-form .admin-form-actions > button {
+    width: 100%;
+  }
+}
