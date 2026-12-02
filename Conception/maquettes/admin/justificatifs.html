@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Justificatifs — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a
+        href="justificatifs.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">2</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-01">
+            Mardi 1 décembre 2026
+          </time>
+        </p>
+
+        <div class="justificatifs-page-titre">
+          <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+          <h1>Justificatifs</h1>
+        </div>
+
+        <p class="admin-bienvenue">
+          Consultez et traitez les justificatifs d’absence.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- LISTE DES JUSTIFICATIFS -->
+    <section
+      class="admin-panel justificatifs-liste-panel"
+      aria-labelledby="justificatifs-liste-titre"
+    >
+
+      <div class="justificatifs-liste-heading">
+
+        <h2 id="justificatifs-liste-titre">
+          Liste des justificatifs
+        </h2>
+
+        <span class="justificatifs-liste-compteur">
+          4 justificatifs
+        </span>
+
+      </div>
+
+      <!-- FILTRES VISUELS -->
+      <div class="justificatifs-liste-filtres">
+
+        <div class="justificatifs-liste-recherche">
+
+          <label for="recherche-stagiaire" class="visually-hidden">
+            Rechercher un stagiaire
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="recherche-stagiaire"
+            name="recherche"
+            class="form-control"
+            placeholder="Rechercher un stagiaire..."
+          >
+
+        </div>
+
+        <div class="justificatifs-liste-filtre">
+
+          <label for="filtre-statut">Statut</label>
+
+          <select
+            id="filtre-statut"
+            name="statut"
+            class="form-select"
+          >
+            <option value="" selected>Tous les statuts</option>
+            <option value="en_attente">En attente</option>
+            <option value="accepte">Accepté</option>
+            <option value="refuse">Refusé</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- TABLEAU -->
+      <div class="table-responsive">
+
+        <table class="table admin-table justificatifs-liste-table">
+
+          <caption class="visually-hidden">
+            Justificatifs déposés par les stagiaires et leur statut.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Stagiaire</th>
+              <th scope="col">Groupe</th>
+              <th scope="col">Absence</th>
+              <th scope="col">Déposé le</th>
+              <th scope="col">Statut</th>
+              <th scope="col" class="justificatifs-col-actions">
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- JUSTIFICATIF 1 -->
+            <tr>
+              <th scope="row">Emma Martin</th>
+              <td>DVW — Groupe 1</td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-12-01">01/12/2026</time>
+                  <span>Matin</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-12-01">01/12/2026</time>
+                  <span>10:30</span>
+                </div>
+              </td>
+
+              <td>
+                <span class="justificatifs-badge justificatifs-badge-attente">
+                  En attente
+                </span>
+              </td>
+
+              <td class="justificatifs-col-actions">
+                <a
+                  href="detail-justificatif.html?id=1"
+                  class="admin-action"
+                  aria-label="Consulter le justificatif de Emma Martin"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <!-- JUSTIFICATIF 2 -->
+            <tr>
+              <th scope="row">Lina Morel</th>
+              <td>DVW — Groupe 1</td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-11-30">30/11/2026</time>
+                  <span>Après-midi</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-12-01">01/12/2026</time>
+                  <span>08:45</span>
+                </div>
+              </td>
+
+              <td>
+                <span class="justificatifs-badge justificatifs-badge-attente">
+                  En attente
+                </span>
+              </td>
+
+              <td class="justificatifs-col-actions">
+                <a
+                  href="detail-justificatif.html?id=2"
+                  class="admin-action"
+                  aria-label="Consulter le justificatif de Lina Morel"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <!-- JUSTIFICATIF 3 -->
+            <tr>
+              <th scope="row">Adam Said</th>
+              <td>SC — Groupe 1</td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-11-27">27/11/2026</time>
+                  <span>Matin</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-11-28">28/11/2026</time>
+                  <span>09:15</span>
+                </div>
+              </td>
+
+              <td>
+                <span class="justificatifs-badge justificatifs-badge-accepte">
+                  Accepté
+                </span>
+              </td>
+
+              <td class="justificatifs-col-actions">
+                <a
+                  href="detail-justificatif.html?id=3"
+                  class="admin-action"
+                  aria-label="Consulter le justificatif de Adam Said"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+            <!-- JUSTIFICATIF 4 -->
+            <tr>
+              <th scope="row">Youssef Benali</th>
+              <td>DVW — Groupe 2</td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-11-26">26/11/2026</time>
+                  <span>Après-midi</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="justificatifs-date">
+                  <time datetime="2026-11-27">27/11/2026</time>
+                  <span>14:20</span>
+                </div>
+              </td>
+
+              <td>
+                <span class="justificatifs-badge justificatifs-badge-refuse">
+                  Refusé
+                </span>
+              </td>
+
+              <td class="justificatifs-col-actions">
+                <a
+                  href="detail-justificatif.html?id=4"
+                  class="admin-action"
+                  aria-label="Consulter le justificatif de Youssef Benali"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="justificatifs-liste-bas">
+        <p>4 justificatifs affichés.</p>
+      </div>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
