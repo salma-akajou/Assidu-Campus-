@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Corriger l’appel — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link active">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">2</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+      <div>
+        <h1>Corriger l’appel</h1>
+
+        <p class="admin-bienvenue">
+          Modifiez les situations puis enregistrez vos corrections.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+    </header>
+
+    <a href="detail-appel.html?id=1" class="admin-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour au détail de l’appel</span>
+    </a>
+
+    <!-- INFORMATIONS DE L’APPEL -->
+    <section
+      class="admin-panel appel-informations-panel"
+      aria-labelledby="informations-titre"
+    >
+      <h2 id="informations-titre" class="appel-section-titre">
+        Informations de l’appel
+      </h2>
+
+      <dl class="appel-informations">
+        <div>
+          <dt>Groupe</dt>
+          <dd>DVW — Groupe 1</dd>
+        </div>
+
+        <div>
+          <dt>Date</dt>
+          <dd>
+            <time datetime="2026-12-01">01/12/2026</time>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Demi-journée</dt>
+          <dd>Matin</dd>
+        </div>
+
+        <div>
+          <dt>Formateur</dt>
+          <dd>Karim Ali</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FORMULAIRE DE CORRECTION -->
+    <section
+      class="admin-panel correction-panel"
+      aria-labelledby="correction-titre"
+    >
+      <div class="appel-heading">
+        <h2 id="correction-titre" class="appel-section-titre">
+          Présences des stagiaires
+        </h2>
+
+        <span class="appel-effectif">6 stagiaires</span>
+      </div>
+
+      <p class="correction-information" id="correction-information">
+        <i class="bi bi-lock" aria-hidden="true"></i>
+        <span>
+          Les situations liées à un justificatif en attente ou accepté
+          sont verrouillées.
+        </span>
+      </p>
+
+      <!-- Maquette : traitement PHP à ajouter ensuite. -->
+      <form action="#" method="post" id="form-correction">
+
+        <input type="hidden" name="id_appel" value="1">
+
+        <div class="table-responsive correction-table-wrap">
+          <table class="table admin-table correction-table">
+
+            <caption class="visually-hidden">
+              Correction des présences du matin du 1 décembre 2026,
+              DVW Groupe 1.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Stagiaire</th>
+                <th scope="col">Situation</th>
+                <th scope="col">Retard (min)</th>
+                <th scope="col">Remarque</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <!-- LINA -->
+              <tr class="correction-ligne">
+                <th scope="row">Lina Morel</th>
+
+                <td>
+                  <label for="situation-1" class="visually-hidden">
+                    Situation de Lina Morel
+                  </label>
+
+                  <select
+                    id="situation-1"
+                    name="presences[1][situation]"
+                    class="form-select correction-situation"
+                    required
+                  >
+                    <option value="PRESENT" selected>Présent</option>
+                    <option value="ABSENT">Absent</option>
+                    <option value="RETARD">En retard</option>
+                  </select>
+                </td>
+
+                <td>
+                  <label for="retard-1" class="visually-hidden">
+                    Minutes de retard de Lina Morel
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-1"
+                    name="presences[1][retard_minutes]"
+                    class="form-control correction-retard"
+                    min="1"
+                    step="1"
+                    placeholder="—"
+                    disabled
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-1" class="visually-hidden">
+                    Remarque pour Lina Morel
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-1"
+                    name="presences[1][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                  >
+                </td>
+              </tr>
+
+              <!-- ADAM -->
+              <tr class="correction-ligne">
+                <th scope="row">Adam Said</th>
+
+                <td>
+                  <label for="situation-2" class="visually-hidden">
+                    Situation de Adam Said
+                  </label>
+
+                  <select
+                    id="situation-2"
+                    name="presences[2][situation]"
+                    class="form-select correction-situation"
+                    required
+                  >
+                    <option value="PRESENT">Présent</option>
+                    <option value="ABSENT" selected>Absent</option>
+                    <option value="RETARD">En retard</option>
+                  </select>
+                </td>
+
+                <td>
+                  <label for="retard-2" class="visually-hidden">
+                    Minutes de retard de Adam Said
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-2"
+                    name="presences[2][retard_minutes]"
+                    class="form-control correction-retard"
+                    min="1"
+                    step="1"
+                    placeholder="—"
+                    disabled
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-2" class="visually-hidden">
+                    Remarque pour Adam Said
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-2"
+                    name="presences[2][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                  >
+                </td>
+              </tr>
+
+              <!-- INÈS -->
+              <tr class="correction-ligne">
+                <th scope="row">Inès Ahmed</th>
+
+                <td>
+                  <label for="situation-3" class="visually-hidden">
+                    Situation de Inès Ahmed
+                  </label>
+
+                  <select
+                    id="situation-3"
+                    name="presences[3][situation]"
+                    class="form-select correction-situation"
+                    required
+                  >
+                    <option value="PRESENT">Présent</option>
+                    <option value="ABSENT">Absent</option>
+                    <option value="RETARD" selected>En retard</option>
+                  </select>
+                </td>
+
+                <td>
+                  <label for="retard-3" class="visually-hidden">
+                    Minutes de retard de Inès Ahmed
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-3"
+                    name="presences[3][retard_minutes]"
+                    class="form-control correction-retard"
+                    min="1"
+                    step="1"
+                    value="15"
+                    required
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-3" class="visually-hidden">
+                    Remarque pour Inès Ahmed
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-3"
+                    name="presences[3][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                    value="Transport retardé"
+                  >
+                </td>
+              </tr>
+
+              <!-- YOUSSEF -->
+              <tr class="correction-ligne">
+                <th scope="row">Youssef Benali</th>
+
+                <td>
+                  <label for="situation-4" class="visually-hidden">
+                    Situation de Youssef Benali
+                  </label>
+
+                  <select
+                    id="situation-4"
+                    name="presences[4][situation]"
+                    class="form-select correction-situation"
+                    required
+                  >
+                    <option value="PRESENT" selected>Présent</option>
+                    <option value="ABSENT">Absent</option>
+                    <option value="RETARD">En retard</option>
+                  </select>
+                </td>
+
+                <td>
+                  <label for="retard-4" class="visually-hidden">
+                    Minutes de retard de Youssef Benali
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-4"
+                    name="presences[4][retard_minutes]"
+                    class="form-control correction-retard"
+                    min="1"
+                    step="1"
+                    placeholder="—"
+                    disabled
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-4" class="visually-hidden">
+                    Remarque pour Youssef Benali
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-4"
+                    name="presences[4][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                  >
+                </td>
+              </tr>
+
+              <!-- EMMA : SITUATION VERROUILLÉE -->
+              <tr class="correction-ligne">
+                <th scope="row">Emma Martin</th>
+
+                <td>
+                  <label for="situation-5" class="visually-hidden">
+                    Situation de Emma Martin, verrouillée
+                  </label>
+
+                  <div class="correction-champ-verrouille">
+                    <!-- Le PHP conservera la situation enregistrée. -->
+                    <select
+                      id="situation-5"
+                      class="form-select correction-situation"
+                      aria-describedby="verrouillage-emma"
+                      disabled
+                    >
+                      <option value="ABSENT" selected>Absent</option>
+                    </select>
+
+                    <i class="bi bi-lock" aria-hidden="true"></i>
+                  </div>
+
+                  <p id="verrouillage-emma" class="correction-verrouillage">
+                    Justificatif en attente
+                  </p>
+                </td>
+
+                <td>
+                  <label for="retard-5" class="visually-hidden">
+                    Minutes de retard de Emma Martin
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-5"
+                    class="form-control correction-retard"
+                    placeholder="—"
+                    disabled
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-5" class="visually-hidden">
+                    Remarque pour Emma Martin
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-5"
+                    name="presences[5][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                  >
+                </td>
+              </tr>
+
+              <!-- SAMI -->
+              <tr class="correction-ligne">
+                <th scope="row">Sami Ali</th>
+
+                <td>
+                  <label for="situation-6" class="visually-hidden">
+                    Situation de Sami Ali
+                  </label>
+
+                  <select
+                    id="situation-6"
+                    name="presences[6][situation]"
+                    class="form-select correction-situation"
+                    required
+                  >
+                    <option value="PRESENT" selected>Présent</option>
+                    <option value="ABSENT">Absent</option>
+                    <option value="RETARD">En retard</option>
+                  </select>
+                </td>
+
+                <td>
+                  <label for="retard-6" class="visually-hidden">
+                    Minutes de retard de Sami Ali
+                  </label>
+
+                  <input
+                    type="number"
+                    id="retard-6"
+                    name="presences[6][retard_minutes]"
+                    class="form-control correction-retard"
+                    min="1"
+                    step="1"
+                    placeholder="—"
+                    disabled
+                  >
+                </td>
+
+                <td>
+                  <label for="remarque-6" class="visually-hidden">
+                    Remarque pour Sami Ali
+                  </label>
+
+                  <input
+                    type="text"
+                    id="remarque-6"
+                    name="presences[6][remarque]"
+                    class="form-control"
+                    placeholder="Ajouter une remarque"
+                  >
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-form-actions">
+
+          <a
+            href="detail-appel.html?id=1"
+            class="admin-bouton-secondaire"
+          >
+            Annuler
+          </a>
+
+          <button type="submit" class="admin-bouton-principal">
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+            <span>Enregistrer les modifications</span>
+          </button>
+
+        </div>
+
+      </form>
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const lignes = document.querySelectorAll(".correction-ligne");
+
+    // Activer les minutes uniquement pour une situation « En retard ».
+    function actualiserRetard(ligne) {
+      const situation = ligne.querySelector(".correction-situation");
+      const retard = ligne.querySelector(".correction-retard");
+
+      const estEnRetard =
+        !situation.disabled && situation.value === "RETARD";
+
+      retard.disabled = !estEnRetard;
+      retard.required = estEnRetard;
+
+      if (!estEnRetard) {
+        retard.value = "";
+      }
+    }
+
+    for (const ligne of lignes) {
+      const situation = ligne.querySelector(".correction-situation");
+
+      situation.addEventListener("change", function () {
+        actualiserRetard(ligne);
+      });
+
+      actualiserRetard(ligne);
+    }
+  </script>
+
+</body>
+</html>

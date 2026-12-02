@@ -262,70 +262,97 @@
 
         </div>
 
-        <div class="row gx-4">
+        <!-- RÔLE -->
+        <div class="admin-form-champ">
 
-          <div class="col-12 col-md-6">
-            <div class="admin-form-champ">
+          <label for="role">
+            Rôle
+            <span class="admin-obligatoire" aria-hidden="true">*</span>
+            <span class="visually-hidden">(obligatoire)</span>
+          </label>
 
-              <label for="role">
-                Rôle
-                <span class="admin-obligatoire" aria-hidden="true">*</span>
-                <span class="visually-hidden">(obligatoire)</span>
-              </label>
+          <select
+            id="role"
+            name="role"
+            class="form-select"
+            required
+          >
+            <option value="stagiaire" selected>Stagiaire</option>
+            <option value="formateur">Formateur</option>
+          </select>
 
-              <select
-                id="role"
-                name="role"
-                class="form-select"
-                required
-              >
-                <option value="stagiaire" selected>Stagiaire</option>
-                <option value="formateur">Formateur</option>
-              </select>
+        </div>
 
+        <!-- Visible uniquement pour un stagiaire -->
+        <div id="champs-stagiaire">
+
+          <div class="row gx-4">
+
+            <!-- FORMATION -->
+            <div class="col-12 col-md-6">
+              <div class="admin-form-champ">
+
+                <label for="formation">
+                  Formation
+                  <span class="admin-obligatoire" aria-hidden="true">*</span>
+                  <span class="visually-hidden">(obligatoire)</span>
+                </label>
+
+                <select
+                  id="formation"
+                  name="id_formation"
+                  class="form-select"
+                  required
+                >
+                  <option value="" selected>
+                    Sélectionner une formation
+                  </option>
+
+                  <option value="1">DVW — Développement web</option>
+                  <option value="2">SC — Secrétaire comptable</option>
+                  <option value="3">AD — Assistant de direction</option>
+                  <option value="4">
+                    CIP — Conseiller en insertion professionnelle
+                  </option>
+                </select>
+
+              </div>
             </div>
-          </div>
 
-          <div class="col-12 col-md-6">
-            <div class="admin-form-champ" id="champ-groupe">
+            <!-- GROUPE -->
+            <div class="col-12 col-md-6">
+              <div class="admin-form-champ">
 
-              <label for="groupe">
-                Groupe
-                <span
-                  id="groupe-obligatoire"
-                  class="admin-obligatoire"
-                  aria-hidden="true"
-                >*</span>
-              </label>
+                <label for="groupe">
+                  Groupe
+                  <span class="admin-obligatoire" aria-hidden="true">*</span>
+                  <span class="visually-hidden">(obligatoire)</span>
+                </label>
 
-              <select
-                id="groupe"
-                name="id_groupe"
-                class="form-select"
-                aria-describedby="aide-groupe"
-                required
-              >
-                <option value="" selected>
-                  Sélectionner un groupe
-                </option>
+                <select
+                  id="groupe"
+                  name="id_groupe"
+                  class="form-select"
+                  aria-describedby="aide-groupe"
+                  required
+                  disabled
+                >
+                  <option value="">
+                    Choisissez d’abord une formation
+                  </option>
+                </select>
 
-                <option value="1">DVW — Groupe 1</option>
-                <option value="2">DVW — Groupe 2</option>
-                <option value="3">SC — Groupe 1</option>
-                <option value="4">SC — Groupe 2</option>
-                <option value="5">AD — Groupe 1</option>
-                <option value="6">AD — Groupe 2</option>
-              </select>
+                <p
+                  id="aide-groupe"
+                  class="utilisateur-form-aide"
+                  aria-live="polite"
+                >
+                  Choisissez une formation pour afficher ses groupes.
+                </p>
 
-              <p
-                id="aide-groupe"
-                class="utilisateur-form-aide"
-                aria-live="polite"
-              >
-                Le groupe est obligatoire pour un stagiaire.
-              </p>
-
+              </div>
             </div>
+
           </div>
 
         </div>
@@ -359,51 +386,104 @@
 
   <script>
     const role = document.getElementById("role");
+    const formation = document.getElementById("formation");
     const groupe = document.getElementById("groupe");
-    const champGroupe = document.getElementById("champ-groupe");
-    const etoileGroupe = document.getElementById("groupe-obligatoire");
+    const champsStagiaire = document.getElementById("champs-stagiaire");
     const aideGroupe = document.getElementById("aide-groupe");
 
-    // Adapter le champ Groupe au rôle sélectionné.
-    function actualiserGroupe() {
+    // Données de démonstration : chaque groupe appartient à une formation.
+    const groupes = [
+      { id: "1", nom: "DVW — Groupe 1", idFormation: "1" },
+      { id: "2", nom: "DVW — Groupe 2", idFormation: "1" },
+      { id: "3", nom: "SC — Groupe 1", idFormation: "2" },
+      { id: "4", nom: "SC — Groupe 2", idFormation: "2" },
+      { id: "5", nom: "AD — Groupe 1", idFormation: "3" },
+      { id: "6", nom: "AD — Groupe 2", idFormation: "3" }
+    ];
+
+    // Afficher uniquement les groupes de la formation choisie.
+    function actualiserGroupes() {
+      groupe.replaceChildren();
+
+      const formationChoisie = formation.value !== "";
+
+      const groupesDisponibles = groupes.filter(function (element) {
+        return element.idFormation === formation.value;
+      });
+
+      let message = "Choisissez d’abord une formation";
+
+      if (formationChoisie) {
+        message = groupesDisponibles.length > 0
+          ? "Sélectionner un groupe"
+          : "Aucun groupe disponible";
+      }
+
+      groupe.add(new Option(message, ""));
+
+      for (const element of groupesDisponibles) {
+        groupe.add(new Option(element.nom, element.id));
+      }
+
+      // Sans formation ou pour un formateur, le groupe reste désactivé.
+      groupe.disabled =
+        role.value !== "stagiaire" || !formationChoisie;
+
+      if (!formationChoisie) {
+        aideGroupe.textContent =
+          "Choisissez une formation pour afficher ses groupes.";
+      } else if (groupesDisponibles.length === 0) {
+        aideGroupe.textContent =
+          "Créez d’abord un groupe pour cette formation.";
+      } else {
+        aideGroupe.textContent =
+          "Choisissez un groupe de cette formation.";
+      }
+    }
+
+    // Masquer et vider les deux champs pour un formateur.
+    function actualiserRole() {
       const estStagiaire = role.value === "stagiaire";
 
-      groupe.disabled = !estStagiaire;
+      champsStagiaire.hidden = !estStagiaire;
+
+      formation.disabled = !estStagiaire;
+      formation.required = estStagiaire;
       groupe.required = estStagiaire;
-      etoileGroupe.hidden = !estStagiaire;
 
-      champGroupe.classList.toggle("groupe-desactive", !estStagiaire);
-
-      if (estStagiaire) {
-        aideGroupe.textContent =
-          "Le groupe est obligatoire pour un stagiaire.";
-      } else {
+      if (!estStagiaire) {
+        formation.value = "";
         groupe.value = "";
-
-        aideGroupe.textContent =
-          "Les formateurs sont affectés depuis le détail d’un groupe.";
       }
+
+      actualiserGroupes();
     }
 
-    // Préremplissage depuis le bouton « Ajouter un stagiaire ».
+    role.addEventListener("change", actualiserRole);
+    formation.addEventListener("change", actualiserGroupes);
+
+    // Initialiser le formulaire.
+    actualiserRole();
+
+    // Préremplir depuis « Détail du groupe ».
+    // Exemple : ajouter-utilisateur.html?role=stagiaire&id_groupe=1
     const parametres = new URLSearchParams(window.location.search);
-    const groupeDemande = parametres.get("id_groupe");
+    const roleDemande = parametres.get("role");
 
-    if (parametres.get("role") === "stagiaire") {
-      role.value = "stagiaire";
+    if (roleDemande === "formateur") {
+      role.value = "formateur";
+      actualiserRole();
+    } else if (roleDemande === "stagiaire") {
+      const groupeDemande = groupes.find(function (element) {
+        return element.id === parametres.get("id_groupe");
+      });
 
-      // Ne sélectionner que les groupes présents dans la liste.
-      for (const option of groupe.options) {
-        if (option.value !== "" && option.value === groupeDemande) {
-          groupe.value = groupeDemande;
-          break;
-        }
+      if (groupeDemande) {
+        formation.value = groupeDemande.idFormation;
+        actualiserGroupes();
+        groupe.value = groupeDemande.id;
       }
     }
-
-    role.addEventListener("change", actualiserGroupe);
-
-    actualiserGroupe();
   </script>
 
 </body>
