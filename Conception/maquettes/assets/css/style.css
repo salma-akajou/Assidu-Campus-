@@ -3533,3 +3533,408 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================
+   DÉTAIL DU JUSTIFICATIF
+========================= */
+
+/* En-tête de page */
+
+.justificatif-page-header {
+  margin: -28px -28px 24px;
+  padding: 25px 28px;
+
+  background: #e0edfa;
+  border-radius: 0 0 14px 14px;
+}
+
+/* Sections */
+
+.justificatif-panel {
+  margin-top: 0;
+  margin-bottom: 22px;
+  padding: 22px;
+}
+
+.justificatif-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.justificatif-section-header h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+/* Statut du justificatif */
+
+.justificatif-statut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 7px 14px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.justificatif-statut i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.justificatif-statut-attente {
+  color: #945300;
+  background: #ffe7ae;
+}
+
+.justificatif-statut-accepte {
+  color: #286322;
+  background: #e1f3dc;
+}
+
+.justificatif-statut-refuse {
+  color: #b93725;
+  background: #ffe1db;
+}
+
+/* Informations de l'absence */
+
+.justificatif-informations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin: 0;
+}
+
+.justificatif-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 16px 18px;
+}
+
+.justificatif-information:nth-child(-n + 3) {
+  border-bottom: 1px solid var(--admin-bordure);
+}
+
+.justificatif-information:nth-child(3n + 2),
+.justificatif-information:nth-child(3n + 3) {
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.justificatif-information > i {
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  color: var(--admin-navy);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.justificatif-information > div {
+  min-width: 0;
+}
+
+.justificatif-information dt {
+  margin-bottom: 5px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.justificatif-information dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.justificatif-situation-absent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 3px 10px;
+
+  color: #b93725;
+  background: #ffdad4;
+  border-radius: 8px;
+
+  font-size: 13px;
+}
+
+/* Explication du stagiaire */
+
+.justificatif-explication {
+  margin-bottom: 18px;
+}
+
+.justificatif-explication h3 {
+  margin: 0 0 5px;
+
+  color: var(--admin-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.justificatif-explication p {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Document */
+
+.justificatif-fichier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  padding: 15px 18px;
+
+  border: 1px solid var(--admin-bordure);
+  border-radius: 10px;
+}
+
+.justificatif-fichier-informations {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.justificatif-fichier-informations > i {
+  flex-shrink: 0;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.justificatif-fichier-nom {
+  min-width: 0;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.justificatif-fichier-type {
+  padding: 3px 10px;
+
+  color: var(--admin-secondaire);
+  background: #edf0f5;
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+.justificatif-ouvrir {
+  gap: 9px;
+}
+
+.justificatif-ouvrir i {
+  font-size: 17px;
+}
+
+/* Formulaire de décision */
+
+.justificatif-decision-form label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-page .justificatif-decision-form textarea {
+  min-height: 95px;
+  padding: 12px 15px;
+
+  color: var(--admin-navy);
+  background: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+.admin-page .justificatif-decision-form textarea::placeholder {
+  color: #768195;
+}
+
+.admin-page .justificatif-decision-form textarea:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+.justificatif-decision-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  margin-top: 20px;
+}
+
+.justificatif-decision-aide {
+  margin: 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.justificatif-decision-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-left: auto;
+}
+
+.justificatif-bouton-refuser {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 11px 22px;
+
+  color: #c34430;
+  background: #ffffff;
+  border: 1px solid var(--admin-corail);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+}
+
+.justificatif-bouton-refuser:hover {
+  color: #a33525;
+  background: #fff0ed;
+}
+
+.justificatif-decision-actions button:focus-visible {
+  outline: 3px solid var(--admin-corail);
+  outline-offset: 4px;
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .justificatif-page-header {
+    margin: -24px -22px 24px;
+    padding: 24px 22px;
+  }
+
+  .justificatif-informations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .justificatif-information:nth-child(n) {
+    border-left: none;
+    border-bottom: none;
+  }
+
+  .justificatif-information:nth-child(even) {
+    border-left: 1px solid var(--admin-bordure);
+  }
+
+  .justificatif-information:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--admin-bordure);
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 767px) {
+  .justificatif-page-header {
+    margin: -24px -16px 22px;
+    padding: 24px 16px;
+  }
+
+  .justificatif-panel {
+    padding: 18px;
+  }
+
+  .justificatif-section-header h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .justificatif-informations {
+    grid-template-columns: 1fr;
+  }
+
+  .justificatif-information:nth-child(n) {
+    padding: 15px 0;
+    border-left: none;
+    border-bottom: 1px solid var(--admin-bordure);
+  }
+
+  .justificatif-information:last-child {
+    border-bottom: none;
+  }
+
+  .justificatif-fichier {
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .justificatif-ouvrir {
+    width: 100%;
+  }
+
+  .justificatif-decision-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .justificatif-decision-actions > button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Détail du justificatif — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace administrateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation administrateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="formations.html" class="admin-nav-link">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span>Formations</span>
+      </a>
+
+      <a href="groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Groupes</span>
+      </a>
+
+      <a href="utilisateurs.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a href="presences.html" class="admin-nav-link">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Suivi des présences</span>
+      </a>
+
+      <a href="justificatifs.html" class="admin-nav-link active">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span>Justificatifs</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header justificatif-page-header">
+
+      <div>
+        <h1>Détail du justificatif</h1>
+
+        <p class="admin-bienvenue">
+          Consultez le document et traitez la demande.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">NB</span>
+
+        <div>
+          <p class="admin-identite-nom">Nadia Benali</p>
+          <p class="admin-identite-role">Administratrice</p>
+        </div>
+      </div>
+
+    </header>
+
+    <a href="justificatifs.html" class="admin-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour aux justificatifs</span>
+    </a>
+
+    <!-- INFORMATIONS DE L’ABSENCE -->
+    <section
+      class="admin-panel justificatif-panel"
+      aria-labelledby="absence-titre"
+    >
+
+      <div class="justificatif-section-header">
+
+        <h2 id="absence-titre">Informations de l’absence</h2>
+
+        <span class="justificatif-statut justificatif-statut-attente">
+          <i class="bi bi-clock" aria-hidden="true"></i>
+          En attente
+        </span>
+
+      </div>
+
+      <dl class="justificatif-informations">
+
+        <div class="justificatif-information">
+          <i class="bi bi-person" aria-hidden="true"></i>
+
+          <div>
+            <dt>Stagiaire</dt>
+            <dd>Emma Martin</dd>
+          </div>
+        </div>
+
+        <div class="justificatif-information">
+          <i class="bi bi-people" aria-hidden="true"></i>
+
+          <div>
+            <dt>Groupe</dt>
+            <dd>DVW — Groupe 1</dd>
+          </div>
+        </div>
+
+        <div class="justificatif-information">
+          <i class="bi bi-calendar-event" aria-hidden="true"></i>
+
+          <div>
+            <dt>Situation</dt>
+            <dd>
+              <span class="justificatif-situation-absent">
+                Absent
+              </span>
+            </dd>
+          </div>
+        </div>
+
+        <div class="justificatif-information">
+          <i class="bi bi-calendar" aria-hidden="true"></i>
+
+          <div>
+            <dt>Date d’absence</dt>
+            <dd>
+              <time datetime="2026-12-01">01/12/2026</time>
+            </dd>
+          </div>
+        </div>
+
+        <div class="justificatif-information">
+          <i class="bi bi-sun" aria-hidden="true"></i>
+
+          <div>
+            <dt>Demi-journée</dt>
+            <dd>Matin</dd>
+          </div>
+        </div>
+
+        <div class="justificatif-information">
+          <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+
+          <div>
+            <dt>Date de dépôt</dt>
+            <dd>
+              <time datetime="2026-12-01T10:30">
+                01/12/2026 à 10:30
+              </time>
+            </dd>
+          </div>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- DOCUMENT ET EXPLICATION -->
+    <section
+      class="admin-panel justificatif-panel"
+      aria-labelledby="document-titre"
+    >
+
+      <div class="justificatif-section-header">
+        <h2 id="document-titre">Document et explication</h2>
+      </div>
+
+      <div class="justificatif-explication">
+        <h3>Explication du stagiaire :</h3>
+
+        <p>
+          J’étais absente pour un rendez-vous médical.
+        </p>
+      </div>
+
+      <div class="justificatif-fichier">
+
+        <div class="justificatif-fichier-informations">
+          <i class="bi bi-file-earmark" aria-hidden="true"></i>
+
+          <span class="justificatif-fichier-nom">
+            justificatif-emma.pdf
+          </span>
+
+          <span class="justificatif-fichier-type">PDF</span>
+        </div>
+
+        <!-- Placer un PDF de démonstration à ce chemin. -->
+        <a
+          href="../assets/documents/justificatif-emma.pdf"
+          class="admin-bouton-secondaire justificatif-ouvrir"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          <span>Ouvrir le document</span>
+          <span class="visually-hidden">(nouvel onglet)</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- DÉCISION -->
+    <section
+      class="admin-panel justificatif-panel"
+      aria-labelledby="decision-titre"
+    >
+
+      <div class="justificatif-section-header">
+        <h2 id="decision-titre">Décision de l’administration</h2>
+      </div>
+
+      <!-- Maquette : le traitement PHP sera ajouté ensuite. -->
+      <form action="#" method="post" class="justificatif-decision-form">
+
+        <input type="hidden" name="id_justificatif" value="1">
+
+        <div>
+          <label for="motif-refus">Motif de refus</label>
+
+          <textarea
+            id="motif-refus"
+            name="motif_refus"
+            class="form-control"
+            rows="3"
+            placeholder="À renseigner uniquement en cas de refus."
+          ></textarea>
+        </div>
+
+        <div class="justificatif-decision-bas">
+
+          <p class="justificatif-decision-aide">
+            L’acceptation rend cette absence justifiée.
+          </p>
+
+          <div class="justificatif-decision-actions">
+
+            <button
+              type="submit"
+              name="decision"
+              value="refuser"
+              class="justificatif-bouton-refuser"
+            >
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+              <span>Refuser</span>
+            </button>
+
+            <button
+              type="submit"
+              name="decision"
+              value="accepter"
+              class="admin-bouton-principal"
+            >
+              <i class="bi bi-check-lg" aria-hidden="true"></i>
+              <span>Accepter le justificatif</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <footer class="admin-footer">
+      <p>Assidu’Campus · Administration</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
