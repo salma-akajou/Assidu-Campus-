@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mes groupes — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page formateur-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace formateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation formateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        href="mes-groupes.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Mes groupes</span>
+      </a>
+
+      <a href="faire-appel.html" class="admin-nav-link">
+        <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+        <span>Faire l’appel</span>
+      </a>
+
+      <a href="historique-appels.html" class="admin-nav-link">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique des appels</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <p class="admin-date">
+          <time datetime="2026-12-02">
+            Mercredi 2 décembre 2026
+          </time>
+        </p>
+
+        <h1>Mes groupes</h1>
+
+        <p class="admin-bienvenue">
+          Retrouvez les groupes qui vous sont affectés.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">KA</span>
+
+        <div>
+          <p class="admin-identite-nom">Karim Ali</p>
+          <p class="admin-identite-role">Formateur</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- LISTE DES GROUPES -->
+    <section
+      class="admin-panel mes-groupes-panel"
+      aria-labelledby="mes-groupes-titre"
+    >
+
+      <div class="mes-groupes-heading">
+        <h2 id="mes-groupes-titre">Liste de mes groupes</h2>
+        <span class="mes-groupes-compteur">2 groupes</span>
+      </div>
+
+      <!-- Recherche visuelle pour la maquette -->
+      <div class="mes-groupes-recherche">
+
+        <label for="recherche-groupe" class="visually-hidden">
+          Rechercher un groupe
+        </label>
+
+        <i class="bi bi-search" aria-hidden="true"></i>
+
+        <input
+          type="search"
+          id="recherche-groupe"
+          name="recherche"
+          class="form-control"
+          placeholder="Rechercher un groupe..."
+        >
+
+      </div>
+
+      <div class="table-responsive mes-groupes-table-wrap">
+
+        <table class="table admin-table mes-groupes-table">
+
+          <caption class="visually-hidden">
+            Groupes affectés au formateur Karim Ali.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Groupe</th>
+              <th scope="col">Formation</th>
+              <th scope="col">Période</th>
+              <th scope="col" class="mes-groupes-col-effectif">
+                Stagiaires
+              </th>
+              <th scope="col" class="mes-groupes-col-actions">
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <th scope="row">DVW — Groupe 1</th>
+
+              <td>Développement web</td>
+
+              <td>
+                <div class="mes-groupes-periode">
+                  <span>
+                    Du <time datetime="2026-10-13">13/10/2026</time>
+                  </span>
+
+                  <span>
+                    Au <time datetime="2027-05-19">19/05/2027</time>
+                  </span>
+                </div>
+              </td>
+
+              <td class="mes-groupes-col-effectif">
+                <span class="mes-groupes-effectif">14</span>
+              </td>
+
+              <td class="mes-groupes-col-actions">
+                <div class="mes-groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=1"
+                    class="mes-groupes-bouton-voir"
+                    aria-label="Consulter les stagiaires de DVW Groupe 1"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="faire-appel.html?id_groupe=1"
+                    class="admin-bouton-principal formateur-bouton-appel"
+                    aria-label="Faire l’appel pour DVW Groupe 1"
+                  >
+                    <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+                    <span>Faire l’appel</span>
+                  </a>
+
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">DVW — Groupe 2</th>
+
+              <td>Développement web</td>
+
+              <td>
+                <div class="mes-groupes-periode">
+                  <span>
+                    Du <time datetime="2026-10-13">13/10/2026</time>
+                  </span>
+
+                  <span>
+                    Au <time datetime="2027-05-19">19/05/2027</time>
+                  </span>
+                </div>
+              </td>
+
+              <td class="mes-groupes-col-effectif">
+                <span class="mes-groupes-effectif">14</span>
+              </td>
+
+              <td class="mes-groupes-col-actions">
+                <div class="mes-groupes-actions">
+
+                  <a
+                    href="detail-groupe.html?id=2"
+                    class="mes-groupes-bouton-voir"
+                    aria-label="Consulter les stagiaires de DVW Groupe 2"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+
+                  <a
+                    href="faire-appel.html?id_groupe=2"
+                    class="admin-bouton-principal formateur-bouton-appel"
+                    aria-label="Faire l’appel pour DVW Groupe 2"
+                  >
+                    <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+                    <span>Faire l’appel</span>
+                  </a>
+
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="mes-groupes-bas">
+        <p>2 groupes affichés</p>
+      </div>
+
+    </section>
+
+    <p class="mes-groupes-information">
+      Les affectations sont gérées par l’administration.
+    </p>
+
+    <footer class="admin-footer formateur-footer">
+      <p>Assidu’Campus · Espace formateur</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
