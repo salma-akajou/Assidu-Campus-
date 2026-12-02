@@ -4391,3 +4391,251 @@ img {
     width: 100%;
   }
 }
+
+/* =========================
+   TABLEAU DE BORD FORMATEUR
+========================= */
+
+/* Date */
+
+.formateur-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.formateur-date > i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Statistiques */
+
+.formateur-stat-card {
+  min-height: 118px;
+  gap: 18px;
+  padding: 22px;
+}
+
+.formateur-stat-card .admin-stat-icon {
+  width: 64px;
+  height: 64px;
+}
+
+.formateur-stat-card .admin-stat-icon i {
+  font-size: 34px;
+}
+
+.formateur-stat-contenu {
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.formateur-stat-card h2 {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.formateur-stat-card .admin-stat-value {
+  font-size: 36px;
+}
+
+/* Sections du tableau de bord */
+
+.formateur-dashboard-panel {
+  margin-top: 24px;
+  padding: 22px;
+}
+
+.formateur-dashboard-panel .admin-panel-header {
+  margin-bottom: 20px;
+}
+
+/* Tableaux */
+
+.formateur-groupes-table {
+  min-width: 650px;
+  font-size: 14px;
+}
+
+.formateur-appels-table {
+  min-width: 820px;
+  font-size: 13px;
+}
+
+.formateur-groupes-table thead th,
+.formateur-appels-table thead th {
+  padding: 13px 16px;
+}
+
+.formateur-groupes-table tbody th,
+.formateur-groupes-table tbody td,
+.formateur-appels-table tbody td {
+  height: 58px;
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.formateur-groupes-table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.formateur-col-centree {
+  text-align: center;
+}
+
+.formateur-col-actions {
+  width: 180px;
+  text-align: center;
+}
+
+.formateur-appels-table .formateur-col-actions {
+  width: 85px;
+}
+
+/* Bouton Faire l'appel */
+
+.formateur-bouton-appel {
+  min-height: 36px;
+  padding: 7px 14px;
+  gap: 9px;
+
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.formateur-bouton-appel i {
+  font-size: 19px;
+}
+
+/* Bouton de consultation */
+
+.formateur-bouton-voir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 34px;
+
+  color: #ffffff;
+  background: var(--admin-navy);
+  border-radius: 8px;
+
+  font-size: 20px;
+  line-height: 1;
+
+  transition: background-color 0.2s ease;
+}
+
+.formateur-bouton-voir:hover {
+  color: #ffffff;
+  background: #1a4073;
+}
+
+/* Compteurs dans le tableau */
+
+.formateur-nombre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 42px;
+  padding: 4px 10px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.formateur-nombre-present {
+  color: #246b2b;
+  background: #e1f8df;
+}
+
+.formateur-nombre-absent {
+  color: #b83c28;
+  background: #ffe1dc;
+}
+
+.formateur-nombre-retard {
+  color: #996000;
+  background: #ffedc6;
+}
+
+/* Pied de page */
+
+.formateur-footer {
+  margin-top: 26px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--admin-bordure);
+  text-align: center;
+}
+
+/* Adaptation aux écrans moyens */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .formateur-stat-card {
+    gap: 12px;
+    padding: 17px 14px;
+  }
+
+  .formateur-stat-card .admin-stat-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .formateur-stat-card .admin-stat-icon i {
+    font-size: 26px;
+  }
+
+  .formateur-stat-contenu {
+    padding-left: 12px;
+  }
+
+  .formateur-stat-card h2 {
+    font-size: 11px;
+  }
+
+  .formateur-stat-card .admin-stat-value {
+    font-size: 31px;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .formateur-stat-card {
+    min-height: 100px;
+    padding: 18px;
+  }
+
+  .formateur-stat-card .admin-stat-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .formateur-stat-card .admin-stat-icon i {
+    font-size: 29px;
+  }
+
+  .formateur-dashboard-panel {
+    margin-top: 20px;
+    padding: 17px;
+  }
+
+  .formateur-dashboard-panel .admin-panel-header {
+    gap: 12px;
+  }
+
+  .formateur-footer {
+    margin-top: 22px;
+  }
+}
