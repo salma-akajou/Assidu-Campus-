@@ -5117,3 +5117,221 @@ img {
     margin-top: 20px;
   }
 }
+
+/* =========================
+   FAIRE L'APPEL — FORMATEUR
+========================= */
+
+.saisie-appel-panel {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+#form-appel > .saisie-appel-panel:first-child {
+  margin-top: 0;
+}
+
+/* En-têtes des sections */
+
+.saisie-appel-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-bottom: 22px;
+}
+
+.saisie-appel-heading h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+.saisie-appel-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 13px;
+
+  color: var(--admin-navy);
+  background: var(--admin-bleu-clair);
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Groupe, date et demi-journée */
+
+.saisie-appel-champ label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-page .saisie-appel-champ .form-control,
+.admin-page .saisie-appel-champ .form-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-size: 14px;
+}
+
+.saisie-appel-champ input[type="date"] {
+  color-scheme: light;
+}
+
+/* Consigne */
+
+.saisie-appel-information {
+  margin: -6px 0 20px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Tableau */
+
+.saisie-appel-table-wrap {
+  border: 1px solid var(--admin-bordure);
+  border-radius: 11px;
+}
+
+.saisie-appel-table {
+  min-width: 850px;
+  font-size: 14px;
+}
+
+.saisie-appel-table thead th {
+  padding: 13px 15px;
+}
+
+.saisie-appel-table tbody th,
+.saisie-appel-table tbody td {
+  height: 66px;
+  padding: 12px 15px;
+  vertical-align: middle;
+}
+
+.saisie-appel-table tbody th {
+  width: 21%;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.saisie-appel-table th:nth-child(2) {
+  width: 24%;
+}
+
+.saisie-appel-table th:nth-child(3) {
+  width: 16%;
+}
+
+.saisie-appel-table th:nth-child(4) {
+  width: 39%;
+}
+
+.saisie-appel-table tbody tr:last-child th,
+.saisie-appel-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Champs du tableau */
+
+.admin-page .saisie-appel-table .form-control,
+.admin-page .saisie-appel-table .form-select {
+  min-height: 38px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.admin-page .saisie-appel-table .form-control {
+  padding: 8px 12px;
+}
+
+.admin-page .saisie-appel-table .form-control::placeholder {
+  color: #757d8a;
+  opacity: 1;
+}
+
+.admin-page .saisie-appel-table .form-control:disabled {
+  color: #697180;
+  background-color: #eceef1;
+  border-color: #d0d5dc;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Focus */
+
+.admin-page #form-appel .form-control:focus,
+.admin-page #form-appel .form-select:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+#form-appel button:focus-visible {
+  outline: 3px solid var(--admin-corail);
+  outline-offset: 4px;
+}
+
+/* Actions */
+
+.saisie-appel-panel .admin-form-actions {
+  margin-top: 24px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .saisie-appel-panel {
+    margin-top: 20px;
+    padding: 18px;
+  }
+
+  .saisie-appel-heading {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .saisie-appel-heading h2 {
+    font-size: 21px;
+  }
+
+  .saisie-appel-compteur {
+    font-size: 12px;
+  }
+
+  .saisie-appel-panel .admin-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .saisie-appel-panel .admin-form-actions > a,
+  .saisie-appel-panel .admin-form-actions > button {
+    width: 100%;
+  }
+}

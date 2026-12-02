@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Faire l’appel — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page formateur-page">
+
+  <!-- MENU LATÉRAL IDENTIQUE AUX AUTRES PAGES -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace formateur
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation formateur">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-groupes.html" class="admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Mes groupes</span>
+      </a>
+
+      <a
+        href="faire-appel.html"
+        class="admin-nav-link active"
+        aria-current="page"
+      >
+        <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+        <span>Faire l’appel</span>
+      </a>
+
+      <a href="historique-appels.html" class="admin-nav-link">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique des appels</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <h1>Faire l’appel</h1>
+
+        <p class="admin-bienvenue">
+          Renseignez la situation de chaque stagiaire pour cette demi-journée.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">KA</span>
+
+        <div>
+          <p class="admin-identite-nom">Karim Ali</p>
+          <p class="admin-identite-role">Formateur</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Un seul formulaire pour les informations et les présences -->
+    <form action="#" method="post" id="form-appel">
+
+      <!-- INFORMATIONS DE L’APPEL -->
+      <section
+        class="admin-panel saisie-appel-panel"
+        aria-labelledby="informations-appel-titre"
+      >
+
+        <div class="saisie-appel-heading">
+          <h2 id="informations-appel-titre">
+            Informations de l’appel
+          </h2>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-12 col-md-4">
+            <div class="saisie-appel-champ">
+
+              <label for="groupe">
+                Groupe
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <select
+                id="groupe"
+                name="id_groupe"
+                class="form-select"
+                required
+              >
+                <option value="1" selected>DVW — Groupe 1</option>
+                <option value="2">DVW — Groupe 2</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="saisie-appel-champ">
+
+              <label for="date-appel">
+                Date
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <input
+                type="date"
+                id="date-appel"
+                name="date_appel"
+                class="form-control"
+                value="2026-12-02"
+                required
+              >
+
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="saisie-appel-champ">
+
+              <label for="demi-journee">
+                Demi-journée
+                <span class="admin-obligatoire" aria-hidden="true">*</span>
+                <span class="visually-hidden">(obligatoire)</span>
+              </label>
+
+              <select
+                id="demi-journee"
+                name="demi_journee"
+                class="form-select"
+                required
+              >
+                <option value="MATIN" selected>Matin</option>
+                <option value="APRES_MIDI">Après-midi</option>
+              </select>
+
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PRÉSENCES -->
+      <section
+        class="admin-panel saisie-appel-panel"
+        aria-labelledby="presences-appel-titre"
+      >
+
+        <div class="saisie-appel-heading">
+          <h2 id="presences-appel-titre">
+            Présences des stagiaires
+          </h2>
+
+          <span class="saisie-appel-compteur" id="compteur-stagiaires">
+            6 stagiaires
+          </span>
+        </div>
+
+        <p class="saisie-appel-information">
+          Chaque stagiaire doit avoir une situation renseignée.
+        </p>
+
+        <div class="table-responsive saisie-appel-table-wrap">
+
+          <table class="table admin-table saisie-appel-table">
+
+            <caption class="visually-hidden">
+              Saisie des présences du groupe sélectionné.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Stagiaire</th>
+                <th scope="col">Situation</th>
+                <th scope="col">Retard (min)</th>
+                <th scope="col">Remarque</th>
+              </tr>
+            </thead>
+
+            <!-- Lignes créées à partir des données de démonstration -->
+            <tbody id="liste-stagiaires"></tbody>
+
+          </table>
+
+        </div>
+
+        <div class="admin-form-actions">
+
+          <a href="mes-groupes.html" class="admin-bouton-secondaire">
+            Annuler
+          </a>
+
+          <button type="submit" class="admin-bouton-principal">
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+            <span>Enregistrer l’appel</span>
+          </button>
+
+        </div>
+
+      </section>
+
+    </form>
+
+    <!-- Modèle d’une ligne du tableau -->
+    <template id="modele-stagiaire">
+      <tr class="saisie-appel-ligne">
+
+        <th scope="row" class="saisie-appel-nom"></th>
+
+        <td>
+          <label class="visually-hidden saisie-label-situation"></label>
+
+          <select class="form-select saisie-situation" required>
+            <option value="" selected>Sélectionner...</option>
+            <option value="PRESENT">Présent</option>
+            <option value="ABSENT">Absent</option>
+            <option value="RETARD">En retard</option>
+          </select>
+        </td>
+
+        <td>
+          <label class="visually-hidden saisie-label-retard"></label>
+
+          <input
+            type="number"
+            class="form-control saisie-retard"
+            min="1"
+            step="1"
+            placeholder="—"
+            disabled
+          >
+        </td>
+
+        <td>
+          <label class="visually-hidden saisie-label-remarque"></label>
+
+          <input
+            type="text"
+            class="form-control saisie-remarque"
+            placeholder="Ajouter une remarque"
+          >
+        </td>
+
+      </tr>
+    </template>
+
+    <footer class="admin-footer formateur-footer">
+      <p>Assidu’Campus · Espace formateur</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const groupe = document.getElementById("groupe");
+    const listeStagiaires = document.getElementById("liste-stagiaires");
+    const compteur = document.getElementById("compteur-stagiaires");
+    const modele = document.getElementById("modele-stagiaire");
+
+    // Exemples pour la maquette : à remplacer par les données MySQL.
+    const stagiairesParGroupe = {
+      "1": [
+        { id: 1, nom: "Lina Morel" },
+        { id: 2, nom: "Adam Said" },
+        { id: 3, nom: "Inès Ahmed" },
+        { id: 4, nom: "Youssef Benali" },
+        { id: 5, nom: "Emma Martin" },
+        { id: 6, nom: "Sami Ali" }
+      ],
+      "2": [
+        { id: 7, nom: "Nora Ahmed" },
+        { id: 8, nom: "Amir Said" },
+        { id: 9, nom: "Jade Martin" },
+        { id: 10, nom: "Rayan Ali" }
+      ]
+    };
+
+    // Les minutes sont obligatoires uniquement en cas de retard.
+    function actualiserRetard(ligne) {
+      const situation = ligne.querySelector(".saisie-situation");
+      const retard = ligne.querySelector(".saisie-retard");
+      const estEnRetard = situation.value === "RETARD";
+
+      retard.disabled = !estEnRetard;
+      retard.required = estEnRetard;
+
+      if (!estEnRetard) {
+        retard.value = "";
+      }
+    }
+
+    // Afficher les stagiaires du groupe sélectionné.
+    function afficherStagiaires() {
+      const stagiaires = stagiairesParGroupe[groupe.value] || [];
+
+      listeStagiaires.replaceChildren();
+
+      compteur.textContent =
+        stagiaires.length + (stagiaires.length > 1 ? " stagiaires" : " stagiaire");
+
+      for (const stagiaire of stagiaires) {
+        const contenu = modele.content.cloneNode(true);
+        const ligne = contenu.querySelector("tr");
+
+        const situation = ligne.querySelector(".saisie-situation");
+        const retard = ligne.querySelector(".saisie-retard");
+        const remarque = ligne.querySelector(".saisie-remarque");
+
+        ligne.querySelector(".saisie-appel-nom").textContent = stagiaire.nom;
+
+        // Identifiants et noms des champs pour le futur traitement PHP.
+        situation.id = "situation-" + stagiaire.id;
+        situation.name = "presences[" + stagiaire.id + "][situation]";
+
+        retard.id = "retard-" + stagiaire.id;
+        retard.name = "presences[" + stagiaire.id + "][retard_minutes]";
+
+        remarque.id = "remarque-" + stagiaire.id;
+        remarque.name = "presences[" + stagiaire.id + "][remarque]";
+
+        // Associer chaque champ à son libellé accessible.
+        const labelSituation = ligne.querySelector(".saisie-label-situation");
+        labelSituation.htmlFor = situation.id;
+        labelSituation.textContent = "Situation de " + stagiaire.nom;
+
+        const labelRetard = ligne.querySelector(".saisie-label-retard");
+        labelRetard.htmlFor = retard.id;
+        labelRetard.textContent = "Minutes de retard de " + stagiaire.nom;
+
+        const labelRemarque = ligne.querySelector(".saisie-label-remarque");
+        labelRemarque.htmlFor = remarque.id;
+        labelRemarque.textContent = "Remarque pour " + stagiaire.nom;
+
+        situation.addEventListener("change", function () {
+          actualiserRetard(ligne);
+        });
+
+        listeStagiaires.appendChild(contenu);
+      }
+    }
+
+    // Préselection depuis Mes groupes ou Détail du groupe.
+    const parametres = new URLSearchParams(window.location.search);
+    const groupeDemande = parametres.get("id_groupe");
+
+    for (const option of groupe.options) {
+      if (option.value === groupeDemande) {
+        groupe.value = groupeDemande;
+        break;
+      }
+    }
+
+    groupe.addEventListener("change", afficherStagiaires);
+
+    afficherStagiaires();
+  </script>
+
+</body>
+</html>
