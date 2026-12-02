@@ -5808,3 +5808,187 @@ img {
     padding: 12px 8px 5px;
   }
 }
+/* =========================
+   MES PRÉSENCES — STAGIAIRE
+========================= */
+
+.mes-presences-panel {
+  margin-top: 28px;
+  padding: 24px;
+}
+
+/* Titre */
+
+.mes-presences-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+
+  margin-bottom: 26px;
+}
+
+.mes-presences-heading h2 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+
+.mes-presences-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 14px;
+
+  color: var(--admin-navy);
+  background: var(--admin-bleu-clair);
+  border-radius: 20px;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Filtres */
+
+.mes-presences-filtres {
+  margin-bottom: 30px;
+}
+
+.mes-presences-filtre label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-page .mes-presences-filtre .form-control,
+.admin-page .mes-presences-filtre .form-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+
+  color: var(--admin-navy);
+  background-color: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.admin-page .mes-presences-filtre .form-control {
+  padding: 10px 14px;
+}
+
+.admin-page .mes-presences-filtre .form-control:focus,
+.admin-page .mes-presences-filtre .form-select:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+.mes-presences-filtre input[type="date"] {
+  color-scheme: light;
+}
+
+/* Tableau */
+
+.mes-presences-table {
+  min-width: 1050px;
+  font-size: 14px;
+}
+
+.mes-presences-table thead th {
+  padding: 14px 13px;
+
+  color: #ffffff;
+  background: var(--admin-corail);
+}
+
+.mes-presences-table tbody td {
+  height: 65px;
+  padding: 14px 13px;
+  vertical-align: middle;
+}
+
+.mes-presences-table .mes-presences-remarque {
+  min-width: 160px;
+  max-width: 240px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mes-presences-col-actions {
+  width: 110px;
+  text-align: center;
+}
+
+/* Justificatif non déposé */
+
+.mes-presences-aucun-depot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 11px;
+
+  color: #596174;
+  background: #eeeeee;
+  border-radius: 10px;
+
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Compteur en bas */
+
+.mes-presences-total {
+  margin: 19px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 767px) {
+  .mes-presences-panel {
+    margin-top: 24px;
+    padding: 18px;
+  }
+
+  .mes-presences-heading {
+    gap: 12px;
+    margin-bottom: 23px;
+  }
+
+  .mes-presences-heading h2 {
+    font-size: 21px;
+  }
+
+  .mes-presences-compteur {
+    font-size: 12px;
+  }
+
+  .mes-presences-filtres {
+    margin-bottom: 25px;
+  }
+
+  .mes-presences-filtre label {
+    font-size: 13px;
+  }
+
+  .admin-page .mes-presences-filtre .form-control,
+  .admin-page .mes-presences-filtre .form-select {
+    font-size: 13px;
+  }
+}
