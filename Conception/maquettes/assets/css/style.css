@@ -6221,3 +6221,155 @@ img {
     width: 100%;
   }
 }
+
+/* =========================
+   MON PROFIL — STAGIAIRE
+========================= */
+
+.profil-card {
+  margin-bottom: 22px;
+}
+
+.profil-card-contenu {
+  padding: 22px 24px;
+}
+
+/* En-têtes */
+
+.profil-section-header {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.profil-section-header > i {
+  color: var(--admin-corail);
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Formation en lecture seule */
+
+.profil-formation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  margin: 0;
+}
+
+.profil-formation > div {
+  min-width: 0;
+}
+
+.profil-formation > div + div {
+  padding-left: 25px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.profil-formation dt {
+  margin-bottom: 4px;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.profil-formation dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Champs */
+
+.profil-champ {
+  margin-bottom: 18px;
+}
+
+.profil-champ label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.admin-page .profil-form .form-control {
+  min-height: 43px;
+  padding: 10px 13px;
+
+  color: var(--admin-navy);
+  background: #ffffff;
+  border: 1px solid #b7c3d5;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.admin-page .profil-form .form-control:focus {
+  border-color: #7894b9;
+  box-shadow: 0 0 0 3px rgba(16, 46, 89, 0.08);
+}
+
+/* Aides et boutons */
+
+.profil-aide {
+  margin: 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.profil-formation-aide {
+  margin-top: 18px;
+}
+
+.profil-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 19px;
+}
+
+.profil-form button:focus-visible {
+  outline: 3px solid var(--admin-corail);
+  outline-offset: 4px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .profil-card-contenu {
+    padding: 20px 18px;
+  }
+
+  .profil-formation {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .profil-formation > div + div {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .profil-section-header {
+    gap: 10px;
+  }
+
+  .profil-section-header > i {
+    font-size: 23px;
+  }
+
+  .profil-actions > button {
+    width: 100%;
+  }
+}
