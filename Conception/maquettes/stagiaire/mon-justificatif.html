@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mon justificatif — Assidu’Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="admin-page stagiaire-page">
+
+  <!-- MENU LATÉRAL -->
+  <aside class="admin-sidebar">
+
+    <a href="dashboard.html" class="admin-marque">
+
+      <svg
+        class="admin-logo"
+        viewBox="0 0 88 72"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 18C32 8 18 6 6 12V61C20 55 32 58 44 66
+             C56 58 68 55 82 61V12C70 6 56 8 44 18Z"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M44 18V65"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M54 35L61 42L73 27"
+          stroke="#ff634d"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <span class="admin-marque-nom">Assidu’Campus</span>
+
+      <span class="admin-marque-description">
+        Espace stagiaire
+      </span>
+
+    </a>
+
+    <nav class="admin-navigation" aria-label="Navigation stagiaire">
+
+      <a href="dashboard.html" class="admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-presences.html" class="admin-nav-link active">
+        <i class="bi bi-calendar-week" aria-hidden="true"></i>
+        <span>Mes présences</span>
+      </a>
+
+      <a href="mon-profil.html" class="admin-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <a href="../public/connexion.html" class="admin-nav-link">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="admin-main">
+
+    <header class="admin-header">
+
+      <div>
+        <h1>Mon justificatif</h1>
+
+        <p class="admin-bienvenue">
+          Consultez votre document et la décision de l’administration.
+        </p>
+      </div>
+
+      <div class="admin-identite">
+        <span class="admin-avatar" aria-hidden="true">LM</span>
+
+        <div>
+          <p class="admin-identite-nom">Lina Morel</p>
+          <p class="admin-identite-role">Stagiaire</p>
+        </div>
+      </div>
+
+    </header>
+
+    <a href="mes-presences.html" class="mon-justificatif-retour">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span>Retour à mes présences</span>
+    </a>
+
+    <!-- ABSENCE CONCERNÉE -->
+    <section
+      class="stagiaire-card mon-justificatif-card"
+      aria-labelledby="absence-titre"
+    >
+
+      <div class="stagiaire-card-header">
+
+        <h2 id="absence-titre">Absence concernée</h2>
+
+        <span class="stagiaire-badge stagiaire-badge-present">
+          Accepté
+        </span>
+
+      </div>
+
+      <dl class="mon-justificatif-absence">
+
+        <div>
+          <dt>Groupe</dt>
+          <dd>DVW — Groupe 1</dd>
+        </div>
+
+        <div>
+          <dt>Date</dt>
+          <dd>
+            <time datetime="2026-11-27">27/11/2026</time>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Demi-journée</dt>
+          <dd>Matin</dd>
+        </div>
+
+        <div>
+          <dt>Situation</dt>
+          <dd>
+            <span class="stagiaire-badge stagiaire-badge-present">
+              Absence justifiée
+            </span>
+          </dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- DOCUMENT ENVOYÉ -->
+    <section
+      class="stagiaire-card mon-justificatif-card"
+      aria-labelledby="document-titre"
+    >
+
+      <div class="stagiaire-card-header">
+        <h2 id="document-titre">Document et explication</h2>
+      </div>
+
+      <div class="mon-justificatif-contenu">
+
+        <div class="mon-justificatif-explication">
+          <h3>Explication envoyée :</h3>
+
+          <p>
+            J’étais absente pour un rendez-vous médical.
+          </p>
+        </div>
+
+        <div class="mon-justificatif-fichier">
+
+          <div class="mon-justificatif-fichier-infos">
+            <i class="bi bi-file-earmark" aria-hidden="true"></i>
+
+            <span class="mon-justificatif-fichier-nom">
+              justificatif-lina.pdf
+            </span>
+
+            <span class="mon-justificatif-type">PDF</span>
+          </div>
+
+          <!-- Ajouter un document de démonstration à ce chemin. -->
+          <a
+            href="../assets/documents/justificatif-lina.pdf"
+            class="admin-bouton-secondaire mon-justificatif-ouvrir"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>Ouvrir le document</span>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            <span class="visually-hidden">(nouvel onglet)</span>
+          </a>
+
+        </div>
+
+        <p class="mon-justificatif-date-depot">
+          Date de dépôt :
+          <time datetime="2026-11-28T09:15">
+            28/11/2026 à 09:15
+          </time>
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- DÉCISION EN LECTURE SEULE -->
+    <section
+      class="stagiaire-card mon-justificatif-card"
+      aria-labelledby="decision-titre"
+    >
+
+      <div class="stagiaire-card-header">
+        <h2 id="decision-titre">Décision de l’administration</h2>
+      </div>
+
+      <div class="mon-justificatif-contenu">
+
+        <p class="mon-justificatif-succes">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+
+          <span>
+            Votre justificatif a été accepté.
+            Votre absence est justifiée.
+          </span>
+        </p>
+
+        <dl class="mon-justificatif-traitement">
+
+          <div>
+            <dt>Traité par</dt>
+            <dd>Nadia Benali</dd>
+          </div>
+
+          <div>
+            <dt>Date de traitement</dt>
+            <dd>
+              <time datetime="2026-11-30T10:00">
+                30/11/2026 à 10:00
+              </time>
+            </dd>
+          </div>
+
+        </dl>
+
+      </div>
+
+    </section>
+
+    <footer class="admin-footer stagiaire-footer">
+      <p>Assidu’Campus · Espace stagiaire</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

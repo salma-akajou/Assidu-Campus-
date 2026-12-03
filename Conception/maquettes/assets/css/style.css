@@ -6373,3 +6373,292 @@ img {
     width: 100%;
   }
 }
+
+/* =========================
+   MON JUSTIFICATIF — ACCEPTÉ
+========================= */
+
+/* Retour à la liste */
+
+.mon-justificatif-retour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-bottom: 24px;
+  padding: 10px 17px;
+
+  color: #c34430;
+  background: #ffffff;
+  border: 1px solid var(--admin-corail);
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mon-justificatif-retour i {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mon-justificatif-retour:hover {
+  color: #a33523;
+  background: #fff2ed;
+}
+
+/* Cartes */
+
+.mon-justificatif-card {
+  margin-bottom: 22px;
+}
+
+.mon-justificatif-contenu {
+  padding: 22px 24px;
+}
+
+/* Informations de l’absence */
+
+.mon-justificatif-absence {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr 1.1fr;
+
+  margin: 0;
+  padding: 24px;
+}
+
+.mon-justificatif-absence > div {
+  min-width: 0;
+  padding: 0 23px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+.mon-justificatif-absence > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.mon-justificatif-absence > div:last-child {
+  padding-right: 0;
+}
+
+.mon-justificatif-absence dt,
+.mon-justificatif-traitement dt {
+  margin-bottom: 6px;
+
+  color: var(--admin-secondaire);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.mon-justificatif-absence dd,
+.mon-justificatif-traitement dd {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Explication */
+
+.mon-justificatif-explication {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+
+  margin-bottom: 20px;
+}
+
+.mon-justificatif-explication h3 {
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.mon-justificatif-explication p {
+  flex: 1 1 300px;
+  min-width: 0;
+  margin: 0;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  line-height: 1.7;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Document */
+
+.mon-justificatif-fichier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  padding: 14px 17px;
+
+  border: 1px solid #b7c3d5;
+  border-radius: 10px;
+}
+
+.mon-justificatif-fichier-infos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.mon-justificatif-fichier-infos > i {
+  flex-shrink: 0;
+  color: var(--admin-navy);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.mon-justificatif-fichier-nom {
+  min-width: 0;
+
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mon-justificatif-type {
+  padding: 3px 10px;
+
+  color: var(--admin-secondaire);
+  background: #eceef2;
+  border-radius: 10px;
+
+  font-size: 12px;
+}
+
+.mon-justificatif-ouvrir {
+  gap: 12px;
+}
+
+.mon-justificatif-ouvrir i {
+  font-size: 17px;
+}
+
+.mon-justificatif-date-depot {
+  margin: 12px 0 0;
+
+  color: var(--admin-secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Décision */
+
+.mon-justificatif-succes {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin: 0 0 22px;
+  padding: 15px 18px;
+
+  color: #286322;
+  background: #eaf6e5;
+  border: 1px solid #c3e2b8;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.mon-justificatif-succes > i {
+  flex-shrink: 0;
+  color: #388d2f;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.mon-justificatif-traitement {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  margin: 0;
+}
+
+.mon-justificatif-traitement > div {
+  min-width: 0;
+}
+
+.mon-justificatif-traitement > div + div {
+  padding-left: 28px;
+  border-left: 1px solid var(--admin-bordure);
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 1199px) {
+  .mon-justificatif-absence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
+  }
+
+  .mon-justificatif-absence > div:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 575px) {
+  .mon-justificatif-retour {
+    font-size: 13px;
+  }
+
+  .mon-justificatif-contenu {
+    padding: 20px 18px;
+  }
+
+  .mon-justificatif-absence {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 18px;
+  }
+
+  .mon-justificatif-absence > div {
+    padding: 0;
+    border-left: none;
+  }
+
+  .mon-justificatif-ouvrir {
+    width: 100%;
+  }
+
+  .mon-justificatif-succes {
+    align-items: flex-start;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .mon-justificatif-traitement {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mon-justificatif-traitement > div + div {
+    padding-left: 0;
+    border-left: none;
+  }
+}
