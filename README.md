@@ -4,8 +4,6 @@ Assidu’Campus est une application web dédiée au suivi des présences, des ab
 
 Elle permet à l’administrateur d’organiser les formations et leurs groupes, aux formateurs de faire l’appel et aux stagiaires de consulter leur suivi et de déposer des justificatifs d’absence.
 
-Ce projet est réalisé dans le cadre de la formation **Développeur Web et Web Mobile (DWWM)**.
-
 ## Objectifs du projet
 
 - Centraliser le suivi des présences des stagiaires.
